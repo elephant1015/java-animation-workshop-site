@@ -658,6 +658,72 @@ body:has(#modal[open]) #tree,body:has(#modal[open]) #main{overflow:hidden}
 #spread .paperSource .currentLine{scroll-margin-top:30px}
 #spread.paperStill .whatChanged{white-space:pre-wrap}
 @media(max-width:760px){.readerPage .folio{gap:7px}.readerPage .folio a{display:none}.readerPage .paperLine code{tab-size:2}.paperExplain .typed button{flex-shrink:0}.readerPage .paperSource .paperFile{word-break:break-word}}
+
+.readerPage .mobileResume{display:none}
+.finishCore{max-width:800px;margin:28px auto 0;padding:24px;background:var(--quiet);border-radius:14px}
+.finishCore p+p{margin-top:14px}
+.finishCore p a{color:var(--leaf);text-decoration:underline}
+.readerPage .stopLine,.readerPage #readDots{min-width:0}
+.readerPage #readDots button{min-width:0;flex:1 1 0;max-width:35px}
+.readerPage #readDots button i{max-width:90%}
+.readerPage #readNext,.readerPage #readPrev{flex:none}
+.readerPage #paperScene:has(.phonePipe){aspect-ratio:302/258}
+.readerPage .inkChoices button{min-height:40px}
+.readerPage .zoomScene,.legend .zoomScene{min-height:40px;color:var(--leaf,var(--ink));font-size:14px;white-space:nowrap}
+.loupeButtons{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.loupeButtons span{margin-right:auto;font-size:14px}
+.loupeButtons button{width:44px;height:44px;font-size:22px;padding:0}
+#largePlate{max-height:65dvh;max-width:100%;overflow:auto;overscroll-behavior:contain;cursor:grab;user-select:none;background:var(--board);border:1px solid var(--line);border-radius:10px}
+#largePlate:active{cursor:grabbing}
+#largePlate .motionDot{display:none}
+@media(max-width:760px){
+ .readerPage .mobileResume{display:block;background:var(--quiet);padding:12px 14px;margin-top:14px;color:var(--leaf);font-size:14px}
+ .readerPage .paperTools button,.readerPage .paperTools a{min-height:40px;font-size:13px}
+ .readerPage #readDots button{height:44px;max-width:30px}
+ .readerPage #readPrev{width:44px}
+ .readerPage #readNext{padding-inline:10px}
+ #bookTop #findLesson,#bookTop #inkSwitch{width:40px;height:44px;justify-content:center}
+ .readerPage .inkChoices button{min-height:43px}
+ #spread .inkChoices{align-self:stretch}
+}
+@media(max-width:370px){
+ .readerPage .stopLine{display:grid;grid-template-columns:1fr 1.5fr;gap:5px}
+ .readerPage #readDots{grid-row:1;grid-column:1/-1}
+ .readerPage #readPrev,.readerPage #readNext{width:100%;height:44px}
+ .readerPage #readDots button{height:34px;max-width:36px}
+ .readerPage #readPrev{font-size:16px}
+ #readPrev::after{content:"上一步";font-size:14px}
+ .readerPage .paperLine{padding-right:6px}
+ .paperExplain .typed{flex-wrap:wrap}
+ #bookTop .bookBrand{font-size:14px;margin-right:4px}
+ #bookTop #bookIndex{padding-inline:6px}
+ .readerPage .folio{overflow-wrap:anywhere}
+ .afterTest{flex-wrap:wrap}
+ .readerPage .chapterTurn a:last-child{max-width:68%}
+}
+
+
+.transfer{border-inline-start:3px solid var(--key);padding:3px 14px;margin:8px 0 20px}
+.transfer p{margin-block:6px}
+.transfer summary{cursor:pointer;padding:7px 0;font-weight:600}
+#judgement[data-verdict=unknown],#judgement[data-verdict=concept],#judgement[data-verdict=scope]{color:var(--ink)}
+
+
+.readerPage .sceneTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.readerPage .sceneTop .inkChoices{min-width:0}
+.readerPage .sceneTop .zoomScene,.legend .zoomScene{display:flex;gap:5px;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px}
+#paperScene:has(.phoneLoop){aspect-ratio:302/164}
+#paperScene:has(.phoneShared){aspect-ratio:302/176}
+[data-theme=dark] .inBook #bookTop :is(button,a){color:#e0eee7}
+[data-theme=dark] .inBook #bookTop #bookIndex{background:#213d32;border-color:#426052}
+@media(max-width:760px){
+ .readerPage .sceneTop .inkChoices{flex:1}
+ .readerPage .sceneTop .zoomScene{padding:2px;gap:0;flex-direction:column;color:var(--leaf)}
+ .sceneTop .zoomScene span{font-size:11px}
+ .sceneTop .zoomScene span::first-line{line-height:1.6}
+ .source.blanks:not(.terminalExercise) #gap{font-size:16px}
+}
+.legend .zoomScene span:before{display:none}
 </style></head>
 <body>
 <header>
@@ -2321,7 +2387,7 @@ function film(l,b,t){
  function draw117(){
   let stopAt=b?({117:2,118:3,127:1})[n]:n===117?4:n===127?5:6,status=b?({117:404,118:503,127:401})[n]:200
   const layer=['浏览器',n===127?'Security':'Filter','Dispatcher',n===127?'MVC':'拦截器','Controller',n===127?'TicketStore':'AOP 代理','Service'],x=i=>58+101*i
-  const reach=p(.02,.60)*stopAt,got=Math.min(stopAt,Math.floor(reach+.05)),ret=p(.61,.97)
+  const reach=Math.min(stopAt,p(.02,.60)*(n===117?4:n===127?5:6)),got=Math.min(stopAt,Math.floor(reach+.05)),ret=p(.61,.97)
   title((n===127?'GET /api/tickets':n===118?(b?'GET /work?pause=yes':'GET /work'):(b?'GET /unknown':'GET /health'))+'　·　'+(n===127?'SecurityFilterChain':n===117?'DispatcherServlet':'HandlerInterceptor'))
   for(let i=0;i<7;i++){
    const opacity=i<=got?1:i===got+1&&!ret&&got<stopAt?.2+.75*clamp(reach-got):.18
@@ -2331,7 +2397,7 @@ function film(l,b,t){
   buf+=ln(58,98,x(6),98,M,2,'5 6')+ln(58,98,x(reach),98,K,3)+dot(x(reach),98,12,Y)
   if(!b&&u>=.97)buf+=alive(58,98,x(stopAt),98,true)+alive(x(stopAt),206,58,206,true)
   if(u>=.6){buf+=path(`M${x(stopAt)} 112h26v94H${x(stopAt*(1-ret))}`,J,3)+dot(x(stopAt*(1-ret)),206,12,b?R:G)}
-  cue=ret>0?(b?layer[stopAt]+' 提前返回 '+status+'，右侧不再执行':'沿调用栈返回 200 响应'):layer[got]+'　·　'+(n===127&&got===5?'按当前身份查询可见工单':['发出请求',n===127?'检查登录身份':'接收并转交请求','根据方法和路径寻找处理器','执行 preHandle','绑定参数，调用处理方法','应用代理通知','执行业务方法'][got])
+  cue=ret>0?(b?layer[stopAt]+' 提前返回 '+status+'，后续步骤不再执行':'沿调用栈返回 200 响应'):layer[got]+'　·　'+(n===127&&got===5?'按当前身份查询可见工单':n===127&&got===3?'绑定登录身份和参数':['发出请求',n===127?'检查登录身份':'接收并转交请求','根据方法和路径寻找处理器','执行 preHandle','绑定参数，调用处理方法','应用代理通知','执行业务方法'][got])
   stat('到达',layer[got],'已进入层',got+1,'控制器调用',+(got>=4),'响应码',u>=.6?status:'—')
  }
  // #21 · Spring Boot 如何启动
@@ -2344,7 +2410,7 @@ function film(l,b,t){
   buf+=fade(p(.25,.32),arrow(350,149,350,183,!b))
   if(b&&u>.4)buf+=mark(350,166,false,14)
   if(!b)buf+=slide(350,149,350,182,.31,.58,Y)
-  buf+=fade((b?.4:1)*p(.52,.62),screen(613,143,ready&&u>.86?'UP · db=1':'—')+text(613,244,'GET /health',183,21))
+  buf+=fade(p(.52,.62),screen(613,143,b?'未启动':ready&&u>.86?'UP · db=1':'—')+text(613,244,b?'无 HTTP 响应':'GET /health',183,21))
   if(ready)buf+=trail(526,174,475,211,.62,.74)+slide(475,198,531,151,.74,.86,G)
   voice('从 @SpringBootApplication 标记的入口启动','SpringApplication.run 创建应用上下文','容器解析构造器需要的 JdbcTemplate',b?'缺少必需依赖，DeskApp 无法创建':'依赖注入完成，接口准备接收请求',b?'启动失败，没有可调用的健康端点':'GET /health 查询 SELECT 1 并返回健康状态')
   stat('候选数',u<.28?'—':+(!b),'装配',u<.4?'查找中':b?'失败':ready?'完成':'注入中','服务',ready?'就绪':'未就绪','数据库',ready&&u>.86?'1':'—')
@@ -2514,9 +2580,9 @@ function film(l,b,t){
   buf+=rect(351,116,265,48,'deleted = '+String(hidden),hidden?R:B,21)+rect(351,178,264,46,'DRAFT　·　rev '+ +hidden,V,20)
   buf+=trail(115,124,189,124,.03,.26)+screen(608,125,lookup?(hidden?'404':'200'):'…')+text(608,217,'再次查询',161,21)
   if(lookup)buf+=slide(515,132,526,132,.76,.92,hidden?R:G,7)
-  buf+=text(361,266,again?'重复删除 → 404　·　不增加删除事件':logged?'DELETE 事件 × 1　·　提交后返回 204':hidden?'草稿被标记为隐藏，原行仍在':'按本人身份、草稿状态与 rev 核对',663,22)
+  buf+=text(361,266,!b?'仅查询可见记录　·　不产生删除事件':again?'重复删除 → 404　·　不增加删除事件':logged?'DELETE 事件 × 1　·　提交后返回 204':hidden?'草稿被标记为隐藏，原行仍在':'按本人身份、草稿状态与 rev 核对',663,22)
   stat('目标行保留',1,'删除标记',String(hidden),'删除事件',+logged,'详情',lookup?(hidden?404:200):'—')
-  cue=u<.22?'当前用户是 lin，目标是自己的草稿':u<.38?'先查可见范围，不能删除他人的工单':!b?'未删除，普通查询返回这张草稿':!logged?'条件更新把删除标记置为真，并让版本加一':!lookup?'写入删除事件，一起提交，接口返回 204':again?'再删时找不到可见行，不会多写一条历史':'列表和详情都有 deleted=FALSE 条件，所以查不到它'
+  cue=u<.22?'当前用户是 lin，目标是自己的草稿':b&&u<.38?'先查可见范围，不能删除他人的工单':!b?'未删除，普通查询返回这张草稿':!logged?'条件更新把删除标记置为真，并让版本加一':!lookup?'写入删除事件，一起提交，接口返回 204':again?'再删时找不到可见行，不会多写一条历史':'列表和详情都有 deleted=FALSE 条件，所以查不到它'
  }
  // #124 · MyBatis 与参数绑定
  function draw124(){
@@ -2954,7 +3020,7 @@ function film(l,b,t){
   buf+=text(361,87,'private sent',222,21)+chip(361,157,162,61,first?G:V,31)+dot(316+90*p(b?.07:.43,b?.22:.67),157,25,W)+text(361,201,String(first),156,20)
   buf+=send([[490,140],[551,140]],.65,.85,first&&b?R:G)+rect(621,140,127,66,u>.85?end:'…',u>.85?b?R:G:W)
   if(run&&b)buf+=wire([[166,222],[211,222],[211,185],[232,185]],M,'5 6')+mark(208,211,false,14)
-  buf+=labelRow(281,b?u<.23?'第一次调用设置 sent':'第二次调用在 if 处提前返回':'检查 → 改为 true → 返回 true')
+  buf+=labelRow(281,b?u<.23?'第一次调用设置 sent':u<.29?'第一次返回 true':'第二次调用在 if 处提前返回':'检查 → 改为 true → 返回 true')
   stat('原值','草稿','调用次数',+(u>.05)+ +(b&&run),'当前状态',first?'已提交':'草稿','返回',u>.85?end:'—')
   cue=b?'第一次写入后，第二次读取 sent 为真，不再重复提交':'外部通过 submit 修改状态，校验通过才允许写入'
  }
@@ -3315,7 +3381,7 @@ SQL 语句和用户输入在哪里分开？
 新版平均分变高了，旧题上的退步如何发现？`.split('\n')
 
 // Concrete inputs and observable consequences for side-by-side reading. No decorative playback.
-const caseReading=Object.fromEntries(`20 测试全部通过。Maven 继续执行 package，把应用打成一个可交付文件。|有一条测试失败。查看第一条失败断言，再决定要修代码还是修用例。
+const caseReading=Object.fromEntries(`20 JDBC 是 Java 访问数据库的一套接口。这里的 Starter 把配套的库引进项目。测试全部通过，Maven 继续执行 package，按 finalName 生成 desk-v2.jar。|高亮的 JDBC Starter 提供访问数据库所需的库。构建失败的线索在终端的测试报告里。有一条测试失败。查看第一条失败断言，再决定要修代码还是修用例。
 24 请求正文含 "title": "灯坏了"。去掉两端空白后，仍有三个字。|请求正文含 "title": "   "。空格占长度，但 @NotBlank 要求至少有一个非空白字符。
 30 先用测试请求尚未实现的地址。预期成功，却没有得到约定的响应。|保留原断言，补上接口。相同的请求现在能返回预期的数字。
 33 终端能找到 javac。它读取 Main.java，生成供虚拟机加载的文件。|即便能执行 java，也可能找不到 javac。先检查 JDK 安装和 PATH。
@@ -3390,18 +3456,115 @@ const caseReading=Object.fromEntries(`20 测试全部通过。Maven 继续执行
 200 工具最多调用两次。已用一次，还能处理最后一个待办。|两次额度已经用完，队列里仍有任务，转给人工处理。
 201 相同的 20 道题，旧版本答对 15 道。记下每一道的判断结果。|修正三道却又错了一道原本答对的题，15 + 3 − 1 = 17。`.split('\n').map(s=>{const j=s.indexOf(' ');return [Number(s.slice(0,j)),s.slice(j+1).split('|')]}))
 
+// Narrow screens get a vertical, readable request path. The state comes from the same film.
+const smallLayouts=[6,7,18,19,67,117,118,127]
+function responsiveDiagram(num,side,f,u){
+ if(!smallLayouts.includes(num)||!matchMedia('(max-width:650px)').matches)return f.svg
+ if(num===6||num===7)return smallLoop(num,side,f,u)
+ if([18,19,67].includes(num))return sharedValueDiagram(num,side,f,u)
+ const layers=['浏览器',num===127?'Security':'Filter','Dispatcher',num===127?'MVC':'拦截器','Controller',num===127?'TicketStore':'AOP 代理','Service']
+ const arrived=Number(f.meters[1][1])-1,status=f.meters[3][1],stopped=side&&Number(status)>=400
+ const blocked=side&&arrived===({117:2,118:3,127:1})[num]
+ const movingBack=u>.61,back=Math.round(arrived*(1-Math.min(1,Math.max(0,(u-.61)/.36))))
+ let html=''
+ layers.forEach((name,i)=>{
+  const y=i*36+21,on=arrived===i,passed=i<=arrived,skipped=blocked&&!passed
+  const state=on&&stopped?'中止 '+status:on&&blocked?'检查中':skipped?'未进入':movingBack&&i===back?'返回 '+status:on?(movingBack?'已返回':i===0?'发出':'处理中'):passed?'已通过':u>=.6?'未调用':'等待'
+  const tone=on&&stopped?'rose':movingBack&&i===back?'lime':on?'butter':passed?'blue':'paper'
+  html+=`<g transform="translate(0 ${y})" fill="var(--ink)" font-size="17" font-weight="570">
+    ${i?'<path d="M18 -23V-12" stroke="var(--wire)" stroke-width="2"/>':''}
+    <circle cx="18" cy="0" r="12" fill="var(--${tone})" stroke="var(--wire)"/>
+    <text x="18" y="6" text-anchor="middle">${i+1}</text>
+    <rect x="38" y="-16" width="259" height="32" fill="var(--${tone})" rx="7"/>
+    <text x="49" y="6">${name}</text><text x="285" y="6" text-anchor="end">${state}</text>
+   </g>`
+ })
+ return `<svg role="img" aria-label="${esc(f.cue)}" viewBox="0 0 302 258" class="phonePipe">${html}</svg>`
+}
+function largerDiagram(svg,title){
+ const picture=svg.cloneNode(true)
+ const min=Math.max(4,Math.min(22,...all('text',svg).map(el=>parseFloat(getComputedStyle(el).fontSize)||20)))
+ const original=svg.viewBox.baseVal.width||720
+ let width=Math.ceil(Math.max(svg.clientWidth*1.35,original*17/min))
+ popup(title,`<div class="loupeButtons"><span>拖动查看全图</span><button id="smaller" aria-label="缩小图示">−</button><button id="larger" aria-label="放大图示">＋</button></div><div id="largePlate" tabindex="0" aria-label="放大图，可横向滑动"></div>`)
+ const plate=$('largePlate')
+ plate.append(picture)
+ const fit=()=>{picture.style.cssText=`display:block;max-width:none;width:${width}px;height:auto;flex:none`}
+ fit()
+ $('smaller').onclick=()=>{width=Math.max(plate.clientWidth,Math.floor(width/1.3));fit()}
+ $('larger').onclick=()=>{width=Math.min(4000,Math.ceil(width*1.3));fit()}
+ let drag
+ plate.onpointerdown=e=>{
+  if(e.pointerType==='touch')return
+  drag=[e.clientX+plate.scrollLeft,e.clientY+plate.scrollTop];plate.setPointerCapture(e.pointerId)
+ }
+ plate.onpointermove=e=>{if(drag){plate.scrollLeft=drag[0]-e.clientX;plate.scrollTop=drag[1]-e.clientY}}
+ plate.onlostpointercapture=()=>{drag=null}
+}
+function addLoupe(where,select){
+ const button=document.createElement('button')
+ button.className='zoomScene';button.type='button';button.setAttribute('aria-label','放大图示')
+ button.innerHTML=icon('search',19)+'<span>放大图示</span>'
+ button.onclick=()=>{const svg=q(select);if(svg)largerDiagram(svg,here().title)}
+ where.append(button)
+}
+
+// A phone has room for two workers side by side if we move the shared value above them.
+function sharedValueDiagram(num,side,f,u){
+ const [left,value,right,writes]=f.meters.map(m=>m[1])
+ const holds=num===19&&!side||num===67&&side
+ const title=num===67?'键 101':'count'
+ const parts=[left,right].map((read,i)=>{
+  const done=writes>i,waiting=read==='—',active=holds&&!done&&(!i||writes===1)
+  const word=active?(num===19?'持锁':'合并中'):done?'已写回':waiting?'未读取':'已读取'
+  const status=waiting?'—':done?'写回 '+(Number(read)+1):read+' + 1'
+  const drawY=done?42:71,start=done?71:42,x=i?231:71
+  const p=Math.max(0,Math.min(1,(u-(i?.70:.33))/.15))
+  return `<g transform="translate(${x} 0)">
+    <path stroke="var(--wire)" stroke-width="2" d="M0 ${start} V${drawY} m-5 ${done?5:-5} l5 ${done?-5:5} l5 ${done?5:-5}" fill="none"/>
+    ${!waiting&&!done?`<circle cy="${69-p*25}" r="5" fill="var(--butter)" stroke="var(--ink)"/>`:''}
+    <rect x="-69" y="76" width="138" height="97" rx="12" stroke="var(--wire)" fill="var(--${active?'butter':i?'lilac':'blue'})"/>
+    <text y="101">${i?'乙':'甲'} · ${word}</text>
+    <text y="129">${waiting?'等待':'读到 '+read}</text>
+    <rect x="-60" y="136" width="120" height="31" rx="7" fill="var(--${done?i&&Number(read)===0?'rose':'lime':'paper'})"/>
+    <text y="158">${status}</text></g>`
+ })
+ return `<svg role="img" aria-label="${esc(f.cue)}" class="phoneShared" viewBox="0 0 302 176" font-size="17" font-weight="570" fill="var(--ink)" text-anchor="middle">
+  <rect x="24" y="1" width="254" height="38" fill="var(--lime)" rx="10" stroke="var(--wire)"/>
+  <text x="151" y="27">共享 ${title} = ${value}</text>${parts.join('')}</svg>`
+}
+function smallLoop(num,side,f,u){
+ const nums=here().lab.mode[side?2:1].split(',').map(Number)
+ const len=nums.length,progress=Math.min(len,Math.max(0,(u-.06)*len/.87))
+ const at=Math.min(len-1,Math.floor(progress)),phase=progress-at
+ const [,done,total,out]=f.meters.map(m=>m[1])
+ const x=i=>151+(i-(len-1)/2)*75
+ const shown=out!=='—',sum=nums.slice(0,at).reduce((a,b)=>a+b,0)
+ const head=nums.map((v,i)=>`<g transform="translate(${x(i)} 0)">
+  <text y="18">${num===6?'i='+v:'['+i+']'}</text>
+  <rect x="-31" y="26" width="62" height="38" rx="8" fill="var(--${i<done?'lime':i===at?'butter':'paper'})" stroke="var(--wire)"/>
+  <text y="52" font-size="20">${v}</text></g>`).join('')
+ const y=65+Math.min(1,phase*2)*23
+ return `<svg role="img" aria-label="${esc(f.cue)}" class="phoneLoop" viewBox="0 0 302 164" font-size="17" fill="var(--ink)" font-weight="600" text-anchor="middle">
+  ${head}${shown?'':`<path d="M${x(at)} 66 Q${x(at)} ${y} 151 88" fill="none" stroke="var(--wire)" stroke-width="2"/>`}
+  <rect x="10" y="87" width="282" height="38" rx="8" fill="var(--blue)"/>
+  <text x="151" y="113" font-size="20">${shown?'println(sum)  →  '+out:sum+' + '+nums[at]+' = '+(phase>.58?sum+nums[at]:'?')}</text>
+  <text x="151" y="153">已加 ${done} / ${len}　　sum = ${total}</text></svg>`
+}
+
 // The reading path owns its DOM and animation clock. The full instrumentation lives under #lab.
 let bookSession=null
 const printLessonIds=new Set([20,24,30,33,35,37,38,39,40,43,44,45,47,48,49,50,51,52,58,60,69,72,74,87,88,89,90,91,92,93,97,105,106,107,111,113,115,119,120,121,124,126,128,129,131,132,133,134,135,136,137,138,147,148,149,150,156,157,164,169,171,172,173,175,177,178,181,182,189,193,195,196,200,201])
 const readerSteps={
- 2:[.08,.28,.51,.8,1],3:[.05,.38,.66,.81,1],4:[.14,.3,.47,.72,1],5:[.11,.33,.58,.74,1],8:[.1,.32,.6,.78,1],
- 9:[.1,.28,.41,.67,1],10:[.1,.24,.46,.72,1],11:[.02,.23,.43,.72,1],12:[.12,.39,.71,1],13:[.12,.31,.56,.74,1],
- 14:[.24,.46,.55,.75,1],15:[.08,.35,.49,.64,1],16:[.04,.32,.65,.97,1],17:[.12,.32,.53,.74,1],
- 18:[.03,.17,.32,.48,.66,.85,1],19:[.03,.17,.32,.48,.66,.85,1],67:[.02,.17,.32,.48,.66,.85,1],
- 22:[.05,.24,.45,.64,1],23:[.06,.33,.53,.69,1],27:[.13,.35,.62,.8,1],29:[.12,.35,.63,.8,1],31:[.12,.28,.45,.7,1],
+ 2:[.08,.28,.51,.83,1],3:[.05,.38,.66,.81,1],4:[.14,.3,.47,.815,1],5:[.11,.33,.58,.74,1],8:[.1,.32,.6,.885,1],
+ 9:[.1,.28,.41,.67,1],10:[.1,.24,.46,.72,1],11:[.02,.23,.43,.72,1],12:[.12,.39,.71,1],13:[.106,.31,.565,.74,1],
+ 14:[.24,.46,.55,.75,1],15:[.08,.35,.49,.64,1],16:[.02,.32,.65,.98,1],17:[.12,.32,.53,.74,1],
+ 18:[.03,.175,.325,.49,.67,.855,1],19:[.03,.175,.325,.49,.67,.855,1],67:[.02,.175,.325,.49,.67,.855,1],
+ 32:[.08,.29,.46,.73,1],22:[.05,.24,.45,.64,1],23:[.06,.33,.53,.69,1],27:[.13,.35,.62,.8,1],29:[.12,.35,.63,.8,1],31:[.12,.28,.45,.7,1],
  42:[.07,.18,.4,.68,1],56:[.16,.42,.62,.86,1],57:[.08,.19,.37,.61,.81,1],76:[.05,.22,.42,.61,.83,1],
  77:[.14,.31,.43,.59,.78,1],81:[.2,.37,.61,.83,1],82:[.17,.36,.49,.62,.84,1],84:[.03,.21,.42,.64,.85,1],
  94:[.13,.3,.47,.66,1],95:[.08,.32,.56,.83,1],101:[.09,.3,.6,.83,1],108:[.12,.43,.55,.78,1],
+ 117:[.04,.19,.335,.48,.605,1],118:[.04,.135,.23,.33,.425,.52,.605,1],127:[.05,.16,.285,.39,.50,.605,1],
  123:[.08,.28,.54,.78,1],140:[.17,.36,.6,.78,1],144:[.09,.38,.55,.69,1],146:[0,.249,.499,.749,1],
  185:[.24,.49,.74,1],190:[.24,.49,.74,1],194:[.08,.24,.44,.65,.8,1]
 }
@@ -3414,33 +3577,68 @@ function bookStops(l,b){
  return readerSteps[n]||checkpoints(l)
 }
 const coachLines={
- 2:'count 是存放整数的名字。先把 2 放进去。|added 保存这次要加的量。点上方另一种情况，可以只换这个数。|先看等号右边。读出旧的 count，算出和。|把结果写回左边的 count，旧值被替换。|println 读取现在的 count，把它显示出来。',
- 3:'这里有五个饼，要分给两个人。先看除号两边的数字类型。|先分完第一轮，每人一个。|第二轮又各得一个，手里还剩一个。|看最后一个饼。允许出现小数时，才能把它分成两半。|运算结束后才把结果交给 double。已经舍掉的部分不会回来。',
- 4:'new String 创建对象。x 里保存通往第一个对象的引用，图中叫 #A。|第二次 new 创建 #B。两个对象都装着 OPEN。|看正在核对的是对象的编号，还是里面的字符。|== 只关心是否指向同一个对象。equals 在这里检查字符串内容。|同样的四个字母可以属于两个不同的对象。判断文字内容时用 equals。',
- 5:'stock 是剩余库存。把起始值改为 0，再与 1 对照。|先比较库存和 0。只有大于 0 时，才进入 if 的花括号。|if 和 else 只走一条路，走过的判断不会自动再做一次。|如果走扣减分支，stock-- 让库存减一。另一条路只提示缺货。|最后一行对两个分支都执行。库存结果相同，打印的行数却可能不同。',
+ 117:'用 MockMvc 模拟浏览器发出 GET /health 请求。|Filter 在匹配地址之前运行，doFilter 把请求交给下一层。|Dispatcher 根据 GET 和 /health 找到 @GetMapping 标记的方法。|找到处理方法后才进入拦截器。这里的 preHandle 允许请求继续。|Controller 直接返回含 UP 的数据。这条路径没调用业务服务。|响应回到浏览器。测试核对 JSON 中的 status 字段确实是 UP。',
+ 118:'测试模拟请求 GET /work，看看处理代码何时执行。|Filter 先处理请求，再用 doFilter 交给下一层。|Dispatcher 识别到 /work，找到标有 @GetMapping 的处理方法。|拦截器的 preHandle 先检查参数。没有暂停请求，允许继续。|Controller 通过 work 调用 outer，拿到的是经过代理的服务对象。|代理读到 @Transactional，先开启事务，再调用目标对象。|服务读取当前事务名，这次仍在 outer 的事务中。|请求原路返回，测试断言 transaction 的值为 outer。',
+ 127:'浏览器要获取工单列表。先看修理台如何配置安全过滤器链。|请求命中 authenticated 规则。已经登录，可以进入后续处理。|Dispatcher 准备匹配处理方法。GET 对应 @GetMapping。|MVC 把身份和查询参数传给列表方法。|Controller 把当前身份、筛选与翻页条件传给 store。|TicketStore 执行带权限条件的 SQL。这个查询不必再经过 Service。|查询列表沿原路返回，响应码为 200。',
+ 28:'lin 只想查看工单 101，走的是 GET 路径。|查询先限制 deleted=FALSE，也就是没有被删除。|再核对当前账号，工单确实属于 lin。|查询条件再加上编号 101，没有任何 UPDATE 写入。|详情返回 200。原行保留，rev 仍为 0，删除事件数为 0。',
+ 2:'int 表示整数类型。给这个存放整数的位置起名 count，先把 2 放进去。|added 保存这次要加的量。点上方另一种情况，可以只换这个数。|先看等号右边。读出旧的 count，算出和。|把结果写回左边的 count，旧值被替换。|println 读取现在的 count，把它显示出来。',
+ 3:'5 和 2 都是 int（整数）。左边的 double 能存小数，但先要算完等号右边。|先给每人一个整饼。这里用分饼解释商的含义，一整行除法只执行一次。|每人拿到两个，余下一个。5 / 2 的两个操作数都是整数。|整数除法只取整数部分，向零截断。这里商为 2，余数 1 不计入商。|把整数 2 存入 double 后打印 2.0。即使写成 (double)(5 / 2)，括号内也先算出了 2。',
+ 4:'变量 x 保存一个引用，沿它能找到 new String 创建的第一个字符串对象 #A。|第二次 new 创建另一个对象 #B。两者都保存 OPEN。|== 比较两个引用是否指向同一个对象。沿着 x 和 y 的箭头找终点。|一个指向 #A，另一个指向 #B。即使里面的字母完全相同，也有两个对象。|println 打印 false，表示判断不成立。切到 equals，再看看比较的位置。',
+ 5:'库存 stock 从 1 开始。|判断 1 > 0，结果为 true，进入 if 的花括号。|走到 stock--。两个减号表示把这个整数减去 1。|库存变成 0。刚才已经选择了 if 分支，接下来跳过 else。|分支外的 println 打印 0。这次卖出了最后一件，没有打印“缺货”。',
  8:'从 main 开始。先找等号右侧的 add 调用。|括号里的两个数按位置传入，第一个给 x，第二个给 y。|先算 x + y。执行 return 后，add 的这次工作就结束了。|刚才的调用位置现在得到一个整数，保存到 result。|只有 println 才负责打印结果。return 只把值还给调用者。',
  9:'类描述一张工单可以保存哪些数据。第一次 new 创建工单，x 指向它。|观察 y 从哪里获得引用。是又创建了一张，还是复制了 x 的指向？|标题相同不能用来推断对象数量。数一数画面中有几张工单。|通过 y 把标题改成“门”。沿 x 的指向看看，它能不能读到这次修改。|最后按 x、y 的顺序把两个标题拼起来。',
  10:'先创建一张工单，它的整数字段 rev 初始为 0。|把 x 保存的引用复制给 y。现在能从两个变量找到同一对象。|y.rev++ 修改工单里的数字，所以从 x 也能看到 1。|观察 y 的指向。只有重新给变量赋值，才能把它指向另一张工单。|分别从 x 和 y 出发读取 rev，比较两次结果。',
  11:'新工单的 sent 是 false，表示还没提交。|每次进入 submit 都先检查 sent。|第一次提交会改变内部状态。如果再次调用，检查会提前结束方法。|return 会把一个布尔值交还调用者。|观察最后一次调用的结果。字段由对象自己维护，调用者只请求提交。',
- 12:'Notice 是一份约定，要求提供 send 方法。|同一个变量 n 可以指向邮件实现，也能指向短信实现。|调用 n.send() 时，按照 n 指向的实际对象选择实现。|试着切换发送方式。最后一行调用保持不变。',
+ 12:'Notice 规定了一项能力 send。把提供这项能力的 Mail 对象赋给 n。|调用 n.send() 时，Java 沿 n 找到具体对象。|实际执行 Mail 的 send，返回字符串“邮件”。|println 打印返回的“邮件”。切到短信实例，比较哪些行改变了。',
  13:'List<String> 表示按顺序保存字符串，add 把新项加到末尾。|三个下标从 0 数起。先找出将要删除的那一个。|remove 收到的是整数下标。红色项已经离开列表。|右侧元素向左移动填补空位，下标按新的顺序计算。|get(0) 取现在排在第一位的标题。',
  14:'先用编号 101 保存 lin。编号叫键，对应的名字叫值。|再写入编号 102。现在有两个不同的键。|第三次 put 带着 chen。先看它带来的键是否已经存在。|已有的键只会换值，新键才会让条目数增加。|先读取 101 对应的名字，再打印键的总数。',
- 15:'raw 是收到的文本。切换输入，观察它能否表示一个整数。|Integer.parseInt 尝试把文本解析成整数。|成功就继续执行 try，失败则跳到处理格式错误的 catch。|看控制台第一行，是解析结果还是错误提示？|两条路径最终都会走到这句“结束”。',
- 16:'把 1、2、3 依次交给一组操作。先确认 filter 的门槛。|第一个数未达到门槛，既不乘二，也不进入累计值。|观察第二个数。切换门槛，看看它能不能通过。|第三个数通过筛选。只有留下的数才会乘二并累加。|把每个留下的数乘二，再把结果相加，核对 total。',
+ 15:'raw 存着字符串 x，无法作为十进制整数解析。|parseInt 尝试把字符变成整数，遇到 x 会抛出格式异常。|程序跳过 try 里余下的代码，进入捕获 NumberFormatException 的 catch。|这行 println 打印“页码格式错误”。page 没有得到整数值。|异常已经由 catch 处理。程序继续往下，打印“结束”。',
+ 16:'IntStream.of 提供整数 1、2、3。sum 需要结果时，才逐个处理它们。|filter 的条件是 n > 1。第一个数 1 不通过。|2 通过筛选。map 将它乘二，sum 收到 4。|3 也通过，乘二得到 6。把 6 加入刚才的 4。|total 是 4 + 6，打印 10。箭头左边的 n 每次只代表一个数。',
  17:'p 保存临时文件的路径。读、写、删除时都用它找到同一文件。|第一次写入“灯”。注意控制台此时还没有输出。|比较是否执行了第二次写入。这里的写法会覆盖旧内容。|readString 从文件中读出当前文字，println 把文字打印到屏幕。|finally 清理临时文件，控制台里已经打印的字符仍然保留。',
- 18:'共享的 count 从 0 开始。为了能复现，我们把两条执行路径交错写在一个方法里。|甲把 count 读到 x。x 是一份副本。|看乙在什么时候把 count 复制到 y。读得太早，乙拿到的仍是 0。|甲根据自己的 x 加一，把 1 写回共享位置。|如果还没读取，乙现在能拿到 1。已经保存的 y 不会自己刷新。|乙写回的是 y + 1。注意共享位置现在的值。|加法本身没有出错。影响结果的是读取和写回的顺序。',
- 19:'把两次加一都拆成读取、计算、写回三件事。|甲读到 0。加锁版本中，执行这段代码前要先拿到同一把锁。|看乙现在能不能读。在拆开读写的版本里，乙会提前保留旧值。|甲写回 1。锁住整段时，写完才允许另一方进入。|观察乙手里的值，是刚读到的 1，还是之前保存的 0？|根据乙保留的数值计算，再写回共享位置。|synchronized 保护整个方法。本例只展示甲先进入的一种顺序。',
- 21:'main 是入口。SpringApplication.run 开始准备应用。|Spring 先找构造器需要的对象。JdbcTemplate 是用来执行 SQL 的工具。|找到依赖才能把它传给 DeskApp。缺少依赖会在这一步停止。|只有启动成功，应用才能接收浏览器的 GET 请求。|/health 的结果能帮助你判断服务是否完成启动。',
- 22:'浏览器发出 GET 请求，要求列出指定状态的工单。|查询带上登录用户名，只留下 lin 有权读取的记录。|在刚才的范围里再按状态筛选，两个条件要同时满足。|把命中的行组装成 Java 对象，加入返回列表。|框架把列表转换成 JSON。图中只显示编号，方便核对。',
- 23:'两名报修人请求同一张工单。浏览器附带会话标识。|服务端根据会话确认当前是谁。两个账号都已完成登录。|查询同时检查编号和归属。101 属于 lin。|比较会话用户名与记录中的 owner 字段。|没有读到授权范围内的记录时，服务端不透露这张单是否存在。',
- 25:'先确定登录者、页码与每页条数。|去掉其他人的记录，分页只能发生在可见范围内。|按编号排序，让查询顺序稳定。|OFFSET 表示跳过几条，LIMIT 表示最多取几条。|换到另一页，观察编号变化。不要把当前页的数量当成总数。',
- 26:'一次创建要同时保存工单和事件。事务把两次写入放到一起。|第一条 INSERT 已执行。此时还没有提交。|再尝试写入事件。失败时要让整个操作回到开始之前。|比较当前写入数量与已提交数量，它们不一定相等。|两条写入一起成功才宣布创建完成，失败则一起回滚。',
+ 18:'共享计数 count 从 0 开始。这段顺序代码固定了一次交错，便于逐行检查。|甲把当前的 0 复制到 x。以后 count 改变，x 也不会自动跟着变。|乙抢在甲写回前读取 count。现在 y 也保存了 0。|甲按 x + 1 写回 1。乙之前读到的 y 仍然是 0。|乙接下来要算 y + 1。它用的是手里的 0，不会重新去读 count。|乙把 0 + 1 写回，同一个位置再次变成 1。|两次都执行了加一，最后只留下 1。这种覆盖叫丢失更新。',
+ 19:'创建共享的 Counter，count 初值为 0。两条线程都会调用同一个对象的 add。|这次甲先进入 synchronized 方法，拿到这个对象的锁，读出 0。|甲仍在方法里计算。乙也要同一把锁，只能等待。|甲写回 1，离开方法时释放锁。|乙拿到锁后，才从共享字段读出 1。|乙把 1 加一，写回 2。整个 count++ 都在同一把锁保护下。|两次 join 等到两条线程结束，再打印 2。即使乙先拿锁，结果也一样。',
+ 21:'@SpringBootApplication 是入口类上的标记，告诉 Spring 从这里开始配置应用。真正让程序起跑的是 main。|执行 main 里的 SpringApplication.run，开始创建应用容器。可以把它理解为负责组装对象的地方。|Spring 管理的对象叫 Bean。创建 DeskApp 需要 JdbcTemplate 这个执行 SQL 的工具，容器找到了它。|对象装配好，应用开始接收请求。@GetMapping 把 GET /health 交给下面的方法。|方法向数据库发送 SELECT 1，读到 1 后返回 UP。这只能验证基本连通性，业务接口还要单独测试。',
+ 22:'GET 表示请求读取数据。这里按路径找到列工单的方法。|登录者是 lin。对于报修人，owner_name=? 只允许看自己的工单。问号稍后会填入账号。|再加上 stage 条件。要找待接单的 OPEN，草稿和待确认都不匹配。|db.query 执行查询。每个命中行通过 row 转换成 Java 对象。|返回列表只含 102。框架把对象写成 JSON 传回浏览器，图中只列编号。',
+ 23:'lin 请求读取工单 101。浏览器用 Cookie 携带会话标识，服务端据此找回登录身份。|authenticated 要求先登录。lin 已通过这一关，还要检查记录的归属。|登录者是报修人，owner_name 条件会绑定 lin。|用编号 101 和用户名一起查询，101 的 owner_name 正是 lin。|查到了允许访问的记录，返回 200 和工单内容。',
+ 25:'chen 请求第一页，每页只取一条待确认工单。|先把范围限制到 chen 的记录，再筛待确认状态，留下 106、107。|ORDER BY id DESC 按编号从大到小排，107 在前。|偏移量是 (页码 − 1) × 每页条数。这次为 0，不跳过任何一行。|LIMIT 1 最多取一条，得到 107。第二条仍在数据库里。',
+ 26:'控制器接到创建请求。工单和创建事件必须一起保存，这组操作称为一个事务。|进入 @Transactional 标记的方法，先 INSERT 工单。这行已经写入，但还没有提交。|record 调用第二条 INSERT，记录谁创建了工单。|两条写入都成功，等待事务提交。即使能在本次事务中读到新记录，也不代表已经提交。|服务方法正常返回且事务提交成功后，控制器返回 201，表示资源已创建。',
  27:'两位编辑者都拿到版本 0。版本号相当于手里这份副本的编号。|甲先保存成功，数据库里的版本变成 1。|观察乙提交时带着哪个版本。只有刷新才能拿到甲刚写的新编号。|数据库同时核对工单编号、归属和版本。条件不匹配时，受影响的行数为零。|没有更新任何行时返回 409，提醒用户根据新版本重新编辑。',
  29:'工单开始时处于 OPEN，还没有负责人。|假设 mei 先成功。她把状态改成 WORKING，自己成为负责人。|另一名维修员即使已经看见过旧页面，也必须重新满足接单条件。|更新时检查状态、版本和负责人。已有人接单时，第二次更新影响零行。|实际并发时谁先成功并不固定。测试要核对的是只有一个人成功。',
- 31:'统计和列表从同一批九条记录开始。|按当前账号筛选，排除其他人的两条。|虚线是第一页的末尾。它限制页面显示的行数。|比较两种做法。先截断列表会丢掉后面两条，直接计数会跨过分页线。|把相同的归属条件用于列表和统计，只给列表加分页。',
- 32:'先确认将要部署的版本，保留可用的旧制品。|候选服务启动后先发健康检查，请求里还没有真实用户操作。|确认数据库和版本信息，再用一张已知的工单检查真实业务。|观察是否出现异常。回退时切换程序版本，已写入的数据独立保留。|核对最终承接请求的版本，以及用户看到的工单状态。',
+ 31:'测试先准备数据。加上原有记录，共九条待确认工单，其中七条属于 lin。|以 lin 的身份查第一页，size=5 限制最多返回五条。|虚线表示这次请求最多能看到的位置。还有两张本人的工单在下一页。|断言 length() 为 5，验证的是当前这一页包含多少项。|如果把页面长度 5 当作总数，就会漏掉 2 条。切换到“数全部可见”，找出正确做法。',
+ 32:'先核对构建版本 v2。保留之前的 v1 文件，确保回退时能找到它。|根据 finalName 确认打出的文件是 desk-v2.jar，再切换服务版本。|用 run 启动新进程。启动日志正常后，先发一个健康检查请求。|GET /health 返回 UP 和版本信息。现在再找一张已知的 OPEN 工单，验证真实业务。|SELECT 1 只测试数据库连通性。另用 v2 完成维修和确认，看到工单变成 CLOSED 才算业务核验通过。',
  95:'左边两位用户。甲有两张工单，乙没有。|甲与第一张工单匹配，生成一行。|甲又与第二张工单匹配，所以甲在结果里会出现两次。|看乙所在的行。左连接给乙补空值，内连接跳过没有匹配的用户。|这是分组之前的行数。若要统计每人有几张工单，按用户分组并数非空的工单编号。',
  146:'队列先从空开始。用剩余条数衡量有没有积压。|第一秒到达六条，只处理两条，留下四条。|第二秒又多四条，现在一共八条。|比较第三秒的处理量和新增量。只有多处理的部分才能消化旧任务。|如果每秒只处理六条，积压会稳定在八条。每秒处理十条才会逐渐清空。'
+}
+const alternateNotes={
+ 2:'初始数量仍然是 2。|这次给 added 赋值 3。|先读等号右边原来的 count，计算 2 + 3。|把 5 写回 count，原来的 2 被替换。|println 读取更新后的 count，打印 5。',
+ 8:'在 main 中找到 add(4, 5)。只有第二个参数变了。|按位置传入，x 得到 4，y 得到 5。|return 计算 4 + 5，把 9 交还给调用者。|回到 main，刚才调用的位置得到 9，把它存进 result。|println 打印 result。换了参数，同一个方法可以算出不同的和。',
+ 13:'刚加入的“门”占据下标 0，后面会依次放入“灯”和“窗”。|三个元素排好后，数出下标 1 在哪里。|remove(1) 移除中间的“灯”。开头的“门”不用移动。|“窗”从下标 2 左移到 1，原来的最后一个位置空出来。|get(0) 读取第一项，仍然是“门”。',
+ 117:'只把请求地址换成 /unknown，方法仍然是 GET。|Filter 仍然放行，doFilter 把请求送往 Dispatcher。|框架寻找 /unknown。高亮的是现有的 /health 映射，路径不匹配。|找不到匹配方法，拦截器的 preHandle 没有机会执行。|没有控制器接手这个请求，也不会执行健康检查方法。|浏览器收到 404。测试的 isNotFound() 验证了这个结果。',
+ 118:'同一个 /work 地址，多了 pause=yes。|Filter 正常放行，故障点不在这一层。|Dispatcher 仍然匹配 /work。查询参数不改变这里的路径匹配。|进 Controller 前，先进入拦截器的 preHandle。|读取 pause 参数，值是 yes，进入条件分支。|拦截器写入 503，表示服务暂时不可用。|返回 false，停止向后调用。Controller、代理和服务都没有执行。|响应回到发起方，测试用 isServiceUnavailable() 确认 503。',
+ 127:'请求地址仍是工单列表，这次没有登录。|安全链要求登录。匿名请求停在 Security。|身份检查未通过，路由匹配还没开始。|查看安全链对未认证请求配置的处理入口。|这里使用 HttpStatusEntryPoint，指定未认证时的响应码。|向客户端返回 401，不进入 Controller，也不查数据库。|客户端收到 401，应该先完成登录。换成已认证情境再观察请求去向。',
+ 3:'(double) 只作用于紧跟的 5，先把整数 5 转成浮点数 5.0。double 可以表示小数。|再除以 2。只要一边是 double，另一边的整数也会转换后参与浮点除法。|给每人两个整饼，还剩一个可以继续分。看看代码，转换发生在除法之前。|最后一个饼分成两半，每人多得 0.5。写成 5.0 / 2 也有这个效果。|println 打印 2.5。比较 (double) 5 / 2 与 (double)(5 / 2)，后者先算括号里的整数除法，只能得到 2.0。',
+ 4:'x 指向新建的字符串对象 #A。|y 指向另一个新建的字符串对象 #B。|x.equals(y) 让字符串 x 检查 y 的文字内容。|按顺序比较四个字符。两边都是 O、P、E、N，长度也一样。|结果是 true，表示内容相同。这并不意味着两个变量指向同一个对象。',
+ 5:'现在模拟下一位顾客，货架已经空了，stock 从 0 开始。|判断 0 > 0，结果为 false。|跳过扣库存那一行，走进 else。|打印“缺货”，库存保持为 0。|接着再打印 0。两条路径最后的库存都是 0，只有这条路径先报缺货。',
+ 9:'第一次 new 创建一张标题为“灯”的工单。|y = x 复制的是指向工单的引用。|从两个名字出发，都能找到同一张工单。这里没有第二次 new。|用 y 把唯一一张工单的标题改成“门”。|从 x 和 y 读取的是同一处标题，拼起来得到“门门”。',
+ 10:'新工单的版本 rev 从 0 开始。|y = x 让两个引用指向同一张工单。|y.rev++ 修改的是对象里的数字。从 x 出发也能读到 1。|重新执行 new，把新工单的引用交给 y。x 仍然指向原工单。|旧工单的 rev 是 1，新工单的初值是 0。按顺序打印 1 0。',
+ 11:'新工单还没有提交。main 里有两次 submit 调用。|第一次把 sent 改成 true 并返回 true。调用者没打印这次的返回值。|第二次又进入 submit。此时 sent 已经是 true，if 条件成立。|return false 提前结束这次调用，下面的赋值和 return true 都不会执行。|外层 println 打印第二次的返回值 false。第一次提交仍然有效。',
+ 12:'同样用 Notice 类型声明 n，这次用 new Sms() 创建短信对象。|调用仍然写 n.send()，调用方无须判断发邮件还是发短信。|沿 n 找到 Sms 对象，运行它的 send，返回“短信”。|控制台显示“短信”。接口约定了怎么调用，具体对象决定做什么。',
+ 14:'用整数 101 作为键，保存值 lin。|第二次放入键 102，当前有两个不同的键。|第三次 put 使用 103。先在现有键里找它。|原来没有 103，所以增加一条记录，原来的 101 仍对应 lin。|get(101) 读取 lin，size() 数出三个键。合起来打印 lin 3。',
+ 15:'raw 中装着文字“2”，它还不是可以直接计算的整数。|parseInt 把字符 2 解析成整数 2，交给 page。|解析成功，继续执行 try 中的下一行。|打印页码 2。这次没有抛出异常，所以跳过 catch。|接着打印“结束”。两种输入的第一行输出不同，最后一行相同。',
+ 16:'三个输入不变。现在把筛选条件改为 n > 2。|1 不大于 2，被过滤掉，后面的乘法不会执行。|2 等于门槛，也被过滤掉。此时总和仍是 0。|只有 3 通过筛选，乘二后把 6 交给 sum。|total 只有一个加数 6。比上一个例子少掉了 2 × 2。',
+ 17:'p 是临时文件的路径。在这段程序里，几次操作都指向同一文件。|第一次写入“灯”。写文件不会自动在控制台显示内容。|第二次 writeString 使用默认选项，覆盖旧内容。文件里现在只有“门”。|readString 读出“门”，外面的 println 把它打印出来。|finally 中清理临时文件。已经打印出来的“门”仍然保留。',
+ 18:'共享的 count 从 0 开始。这次固定另一种执行顺序，看看乙改在什么时候读。|甲读出 count，把 0 复制到 x。|甲正在计算 x + 1，也就是 0 + 1。此时乙还没有读取 count。|甲把算出的 1 写回共享的 count。这一步仍然是同一条赋值语句。|乙现在才执行 y = count，读到的是新的 1。|乙写回 y + 1，也就是 1 + 1，count 变成 2。|打印 2。改变结果的是乙读取的时机。这次恰好成功，不能保证所有交错都成功。',
+ 19:'类里仍有同步方法，但下面的示例没有调用它。我们直接读写字段，固定一次交错。|甲把 c.count 的 0 存到 x。|乙也直接读字段，提前把 0 存到 y。这里没有等待甲。|甲根据 x 写回 1。|乙接下来使用副本 y 计算。共享值已经改变，y 却仍是 0。|乙把 0 + 1 写回，覆盖甲刚才的结果。|打印 1。只有通过受保护的代码访问共享字段，才能获得那把锁的保护。',
+ 21:'@SpringBootApplication 仍在入口类上。这次假设启动环境缺少必要的数据库工具。|SpringApplication.run 开始创建容器。调用了 run 并不表示服务已经准备好。|由 Spring 管理的对象叫 Bean。构造器要求注入 JdbcTemplate 这个执行 SQL 的工具，容器找不到对应的 Bean。|DeskApp 无法创建。先在启动终端找 APPLICATION FAILED TO START，搜索 JdbcTemplate 和 caused by，定位缺少的依赖。|应用未启动，浏览器收不到这个应用的 HTTP 响应。核对 JDBC 依赖和数据源配置，修复后重新启动。',
+ 22:'同一个 GET 地址，这次把状态参数改为 DRAFT，要查草稿。|仍以登录者 lin 筛选归属，先排除 chen 的 103。|AND 表示两个条件要同时满足。属于 lin 且是草稿的只有 101。|db.query 查出符合条件的行，row 把它转换成工单对象。|只返回 101。查看两次代码，同一条带问号的 SQL 可以绑定不同的状态值。',
+ 23:'chen 带着自己的会话标识，也要读取 101。|chen 已登录，能通过 authenticated。这只回答了“是谁”。|工单查询还要求 owner_name 匹配当前账号 chen。|编号虽然是 101，但记录属于 lin。同时满足这两个条件的行数为零。|找不到可见记录，orElseThrow 触发 404。应用不会告诉 chen 别人的工单是否存在。',
+ 25:'chen 仍查待确认工单。现在要第二页，每页一条。|仍按账号和状态筛选，符合条件的还是 106、107。|排序规则不变。DESC 让 107 仍在第一位，106 在第二位。|偏移量变成 (2 − 1) × 1 = 1。OFFSET 1 跳过 107。|从剩下的记录中取一条，得到 106。换页只改变查询范围，没有删除记录。',
+ 26:'同一个创建请求。这次假设第二次写入会抛出运行时异常。|先 INSERT 工单。外层事务尚未提交，仍可撤销。|record 写事件时发生异常。若只保存工单，就少了一条创建历史。|异常传出 @Transactional 方法，触发回滚。第一条写入也被撤销。|提交行数为 0。控制器不会走到返回 201 的那一行。可以用 rollbackOnEventFailure 测试观察同样的回滚规则。',
+ 27:'编辑者甲、乙打开同一张草稿，手里的版本号 rev 都为 0。|甲保存成功，数据库版本变成 1。乙此时如果仍提交 0 就会冲突。|乙先刷新，核对甲的修改后再编辑。这次提交 rev = 1，满足更新条件。|数据库更新一行，check 收到 1，允许继续。|写入变更事件并返回 200。版本又前进一次，成为 2。',
+ 28:'lin 请求删除草稿 101，带上读到的版本号。|先查它在当前用户的可见范围内，再校验归属、状态与版本。|把 deleted 改为 TRUE，同时让 rev 加一。原行保留，这叫逻辑删除。|记录一次删除事件并提交。接口用 204 表示成功，响应不带正文。|普通查询过滤掉隐藏行，重复删除得到 404。检查历史，删除事件仍然只有一条。',
+ 29:'OPEN 代表待接单。这一次只有 mei 发来请求，zhou 不参与。|更新条件同时要求状态为 OPEN、版本匹配、负责人为空。mei 成功把工单分给自己。|现在状态是 WORKING，负责人已经不是空值。没有第二条请求来竞争。|check 核对受影响的行数。等于 1 表示确实接到了这张单。|只返回一次 200。切到两人抢单，观察相同的更新条件怎样阻止重复接单。',
+ 31:'使用完全相同的一批数据。目标是只统计 lin 的待确认工单。|COUNT(*) 要求数据库只返回行数，无须把每张工单都传回来。|WHERE 先限定归属、未删除、待确认。满足条件的有七条，统计不加分页。|把统计结果 7 放到响应的 count 字段。|测试读取 count，断言等于 7。第一页仍只有 5 条，两个数字回答的是不同问题。',
+ 32:'先记下 v2 中已经关闭的工单 N。回退的是程序版本，工单仍在同一个数据库里。|高亮的是 v2 的命名规则。停止 v2，取出保留的 desk-v1.jar，确认旧版兼容已有数据。|图中启动的是 v1。这里对照 v2 源码里的同一启动入口，两个进程不同时运行。|健康检查应该报告 v1。接着重新读取刚才那张工单。|SELECT 1 成功只能说明数据库可连接。再查 N，仍是 CLOSED。切回旧程序不会自动撤销数据修改。',
 }
 function readingCode(src,at,name,amount=7){
  const lines=src.trimEnd().split('\n'),from=Math.max(0,Math.min(at-3,lines.length-amount)),last=from+amount
@@ -3458,6 +3656,23 @@ function pageMap(l){
  popup('课程目录',`<div id="shelf"><div class="shelfTools">${tabs.map(([url,t])=>`<a href="${url}">${t}</a>`).join('')}</div><p>第一次学习，按顺序走完前 32 课。专题留给遇到问题时查阅。</p>${Array.from(chaptersByName,([k,arr])=>`<details ${arr.includes(l)?'open':''}><summary>${esc(k)} <small>${arr.length} 课</small></summary>${arr.map(x=>`<a href="${href(x.id,0)}" ${x===l?'aria-current="page"':''}><small>${String(x.id+1).padStart(2,'0')}</small>${esc(x.title)}${learned[x.id]?'　✓':''}</a>`).join('')}</details>`).join('')}</div>`)
  $('shelf').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
 }
+const readingMarks=read('readingMarks',{})||{}
+function resumeLink(id){
+ const mark=readingMarks[id]
+ return mark&&Number.isInteger(mark.step)?href(id,mark.step)+(mark.b?'/b':'/a'):href(id,0)
+}
+// The last position represents output, not the last body iteration.
+function alignedStep(i,oldLen,newLen){
+ if(i>=oldLen-1)return newLen-1
+ return Math.max(0,Math.min(i,newLen-2))
+}
+function rememberStep(step,branch){
+ const fresh=read('readingMarks',{})||{}
+ readingMarks[idx]=fresh[idx]={step,b:!!branch}
+ save('readingMarks',fresh)
+ const address=resumeLink(idx)
+ if(location.hash!==address)try{history.replaceState(history.state,'',address)}catch{}
+}
 function resetReader(){
  if(!bookSession)return
  bookSession?.cancel()
@@ -3465,17 +3680,20 @@ function resetReader(){
  document.body.classList.remove('inBook')
  $('bookTop')?.remove()
 }
-function showReader(seed){
+function showReader(seed,branch){
  const l=here(),num=l.id+1,m=l.lab,isIntro=num===1,inject=num===112,still=printLessonIds.has(num)
  const root=$('main')
- labOn=false;walking=false;alt=false;video=0
+ labOn=false;walking=false;alt=!!branch&&!isIntro;video=0
  document.body.classList.add('inBook')
- let pos=Math.max(0,Math.min(bookStops(l,false).length-1,seed||0)),anim=0,hidden=false
+ let pos=Math.max(0,Math.min(bookStops(l,alt).length-1,Number.isInteger(seed)?seed:0)),anim=0,hidden=false
  function cancel(){if(anim)cancelAnimationFrame(anim);anim=0}
- bookSession={cancel,key:e=>{if(!isIntro&&!inject&&!still&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}}}
+ const layout=matchMedia('(max-width:650px)')
+ const redraw=()=>{cancel();paint()}
+ if(smallLayouts.includes(num))layout.addEventListener('change',redraw)
+ bookSession={cancel(){cancel();layout.removeEventListener('change',redraw)},key:e=>{if(!isIntro&&!inject&&!still&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}}}
  const node=document.createElement('div');node.id='bookTop'
  const last=Number(read('lastRead',0))
- node.innerHTML=`<div class="readerWidth"><a href="${standalone?href(idx,0):href(0,0)}" class="bookBrand">${q('#brand svg').outerHTML}Java 动画工坊</a>${standalone?'':`<button id="bookIndex">${icon('list',18)}目录</button><div class="bookSpacer"></div>${isIntro&&last&&course[last]?`<a href="${href(last,0)}" class="pickUp">继续第 ${last+1} 课 →</a>`:''}<button id="findLesson" title="搜索课程" aria-label="搜索课程">${icon('search',17)}<span>搜索</span></button>`}<button id="inkSwitch" aria-label="切换主题">${$('theme').innerHTML}</button></div>`
+ node.innerHTML=`<div class="readerWidth"><a href="${standalone?href(idx,0):href(0,0)}" class="bookBrand">${q('#brand svg').outerHTML}Java 动画工坊</a>${standalone?'':`<button id="bookIndex">${icon('list',18)}目录</button><div class="bookSpacer"></div>${isIntro&&last&&course[last]?`<a href="${resumeLink(last)}" class="pickUp">继续第 ${last+1} 课 →</a>`:''}<button id="findLesson" title="搜索课程" aria-label="搜索课程">${icon('search',17)}<span>搜索</span></button>`}<button id="inkSwitch" aria-label="切换主题">${$('theme').innerHTML}</button></div>`
  document.body.prepend(node)
  if(!isIntro&&!standalone)save('lastRead',idx)
  if(!standalone){$('bookIndex').onclick=()=>pageMap(l);$('findLesson').onclick=search}
@@ -3486,6 +3704,7 @@ function showReader(seed){
  const related=standalone?'':l.pre&&course[l.pre-1]?`<a href="${href(l.pre-1,0)}">先修　${esc(course[l.pre-1].title)} ↗</a>`:''
  root.className='readerPage'
  root.innerHTML=`<div class="readerWidth">
+  ${isIntro&&last&&course[last]?`<a class="mobileResume" href="${resumeLink(last)}">继续学习　第 ${last+1} 课 · ${esc(course[last].title)} →</a>`:''}
   <div class="folio"><span>第 ${String(num).padStart(2,'0')} 课</span><i></i>${esc(l.title)} ${related}</div>
   <h1>${esc(entryTopics[idx])}</h1>
   <article id="spread" aria-label="${mode}"></article>
@@ -3493,7 +3712,7 @@ function showReader(seed){
     <a href="${labLink}">${isIntro?'看编译过程':still?'查看原理实验':'自由拖动与同步对照'} ↗</a></div>
   <section class="retell">
     <h2>${isIntro?'为什么要重新编译？':inject?'把组装工作交给 Spring':still?'怎样判断':'为什么会这样'}</h2>
-    <p>${esc(isIntro?'编译就像翻译。Main.java 是你写的源文件，Main 是类名，main 是程序开始运行的方法。编译器 javac 读取它，生成另一个文件 Main.class。执行 java Main 时，系统读取上一次编译好的文件。试试只改文字就运行，再重新编译一次。':inject?'把对象交给外部统一创建和组装，叫控制反转（IoC）。把所需对象作为参数传进来，叫依赖注入（DI）。在修理台中，Spring 找到标了 @Service 的 TicketService，读取它的构造器，再把已注册的 TicketStore 等对象传进去。由 Spring 管理的对象叫 Bean。':m.cause)}</p>
+    <p>${esc(isIntro?'System.out 指向标准输出，这里是控制台。println 把括号里的内容打印出来并换行。Main.java 是你写的源文件，Main 是类名，main 是程序开始运行的方法。编译器 javac 读取它，生成另一个文件 Main.class。执行 java Main 时，系统读取上一次编译好的文件。试试只改文字就运行，再重新编译一次。':inject?'把对象交给外部统一创建和组装，叫控制反转（IoC）。把所需对象作为参数传进来，叫依赖注入（DI）。在修理台中，Spring 找到标了 @Service 的 TicketService，读取它的构造器，再把已注册的 TicketStore 等对象传进去。由 Spring 管理的对象叫 Bean。':m.cause)}</p>
     ${isIntro?'<button id="saveStarter">下载我写的 Main.java ↓</button>'+(standalone?'':'<a href="#start/1">在电脑上运行 →</a>'):inject?'<button id="saveDi">下载完整示例 ↓</button><button data-a="labSource">对照修理台源码</button>':''}
   </section>
   <section class="quickTest"><div class="pencilLabel">轮到你了</div><h2>${esc(l.question)}</h2>
@@ -3503,7 +3722,8 @@ function showReader(seed){
   <details class="readMore"><summary>展开本课笔记与延伸阅读</summary>
   <p>${esc(l.reading||l.tip)}</p>${l.steps.map(x=>`<p><b>${esc(labelOf(x))}</b>　${esc(x.desc)}</p>`).join('')}
   ${standalone?'':links(l)}<button data-a="notes">完整讲义</button></details>
-  <div class="chapterTurn">${course[idx-1]?`<a href="${href(idx-1,0)}">← 上一课</a>`:'<span></span>'}${forward?`<a href="${href(idx+1,0)}">下一课　${esc(forward.title)}　→</a>`:standalone?'':`<button id="endCatalog">返回目录</button>`}</div>
+  ${num===32?`<section class="finishCore"><h2>32 课主线完成后，独立交付一个接口</h2><p>从 05-v1 开始，合上讲义，给修理台增加一个“我的待确认工单数”接口。先用两个账号验证数据隔离，再验证第二页的工单也计入总数。最后启动服务，检查健康接口和真实工单各一次。</p>${standalone?'':`<p>卡住时回看 <a href="#learn/23/1">登录与授权</a>、<a href="#learn/31/1">总数统计</a>。完成后可选读 <a href="#learn/33/1">第 33 课及后续专题</a>。</p>`}</section>`:''}
+  <div class="chapterTurn">${course[idx-1]?`<a href="${href(idx-1,0)}">← 上一课</a>`:'<span></span>'}${num===32&&forward?'<a href="#project">用修理台完成第一次交付 →</a>':forward?`<a href="${href(idx+1,0)}">下一课　${esc(forward.title)}　→</a>`:standalone?'':`<button id="endCatalog">返回目录</button>`}</div>
  </div>`
  root.scrollTop=0
  if($('endCatalog'))$('endCatalog').onclick=()=>pageMap(l)
@@ -3523,21 +3743,26 @@ function showReader(seed){
  const area=$('spread')
  if(isIntro){firstPrint(area);return}
  if(inject){diLesson(area);return}
+ if(alt)q('.afterTest button').textContent='动手写 · '+workFor().task+' →'
  const hasQuestion=l.id<32&&l.first
  area.className=still?'paperStill':'paperMotion'
- const switcher=`<div class="inkChoices">${m.labels.map((x,i)=>`<button data-sample="${i}" aria-pressed="${!i}">${esc(x)}</button>`).join('')}</div>`
+ const switcher=`<div class="inkChoices">${m.labels.map((x,i)=>`<button data-sample="${i}" aria-pressed="${i===+alt}">${esc(x)}</button>`).join('')}</div>`
  if(still){
   area.innerHTML=`<div id="paperCode"></div><section class="paperExplain">${switcher}<div class="whatChanged">${esc(l.steps[0].desc)}</div><div class="printLabel">${workFor().kind==='jdk'?'运行结果':'情境结果'}</div><output id="inlineResult"></output><p id="stillTip"></p></section>`
  }else{
-  area.innerHTML=`<div class="sketch">${switcher}<div id="paperScene"></div>
+  area.innerHTML=`<div class="sketch"><div class="sceneTop">${switcher}</div><div id="paperScene"></div>
   <div class="stopLine"><button id="readPrev" aria-label="上一步">←</button><div id="readDots"></div><button id="readNext" class="goOn">下一步 →</button></div></div>
   <div id="readAlong"><div id="paperCode"></div><div class="paperNote" aria-live="polite"><small id="stepTag"></small><p id="stepText"></p></div></div>`
+  addLoupe(q('.sceneTop'),'#paperScene svg')
   $('readPrev').onclick=()=>advance(-1)
   $('readNext').onclick=()=>advance(pos===bookStops(l,alt).length-1?-pos:1)
   $('readDots').onclick=e=>{const btn=e.target.closest('[data-stopat]');if(btn)advance(+btn.dataset.stopat-pos)}
  }
  for(const el of all('[data-sample]'))el.onclick=()=>{
-  cancel();alt=!!+el.dataset.sample
+  cancel()
+  const next=!!+el.dataset.sample
+  pos=alignedStep(pos,bookStops(l,alt).length,bookStops(l,next).length)
+  alt=next
   for(const other of all('[data-sample]'))other.setAttribute('aria-pressed',String(alt===!!+other.dataset.sample))
   if(alt)fx?.mark(2)
   const work=workFor()
@@ -3546,11 +3771,12 @@ function showReader(seed){
  }
  function paint(){
   const stops=bookStops(l,alt),w=workFor()
+  pos=Math.max(0,Math.min(stops.length-1,pos))
+  rememberStep(pos,alt)
   if(still){
    video=1
-   const now=hereLine(l,alt,1)
-   const at=w.kind==='project'?now.line:w.line,src=w.kind==='project'?now.code:w.code
-   $('paperCode').innerHTML=readingCode(src,at,(w.kind==='project'?'工程对照 · '+now.name:w.name),11)
+   const at=w.line,src=w.code
+   $('paperCode').innerHTML=readingCode(src,at,(w.kind==='project'?'工程对照 · '+w.name:w.name),11)
    q('.whatChanged').textContent=caseReading[num][+alt]
    $('inlineResult').textContent=m.out[+alt]
    $('stillTip').textContent=l.tip===m.cause?'':l.tip
@@ -3559,14 +3785,14 @@ function showReader(seed){
   }
   video=stops[pos]/1.13
   const f=film(l,alt,video),code=hereLine(l,alt,video)
-  $('paperScene').innerHTML=f.svg
+  $('paperScene').innerHTML=responsiveDiagram(num,alt,f,stops[pos])
   $('paperCode').innerHTML=readingCode(code.code,code.line,(w.kind==='project'?'工程对照 · ':w.kind==='fragment'?'写法对照 · ':'')+code.name)
   revealCode()
   const done=pos===stops.length-1
   $('stepTag').textContent='第 '+(pos+1)+' 步，共 '+stops.length+' 步'+(done?'　·　结果 '+m.out[+alt].replaceAll('\n',' / '):'')
   const sumLesson=num===6||num===7
-  const sumHint=!pos?l.reading:done?'条件不再成立，退出循环。最后打印 sum。':(num===6?'本轮 i = '+pos:'下标 '+(pos-1)+' 对应第 '+pos+' 个元素')+'。'+f.cue
-  $('stepText').textContent=sumLesson?sumHint:coachLines[num]?.split('|')[pos]||(!pos&&hasQuestion?l.first:f.cue)
+  const sumHint=!pos?(num===6?(alt?'把上限改成 4。第四轮判断 4 ≤ 4 成立，4 也要加进去。':'先看为什么只加到 3 会漏掉 4。i 从 1 开始，每轮结束 i++ 让它加一。再切到“上限 4”，比较最后一轮。'):'sum 从 0 开始。数组有 '+(alt?4:3)+' 个时长，下标从 0 到 '+(alt?3:2)+'。'):done?'条件不再成立，退出循环。最后打印 sum。':(num===6?'本轮 i = '+pos:'下标 '+(pos-1)+' 对应第 '+pos+' 个元素')+'。'+f.cue+(num===6&&pos===1?'。这里 sum += i 就是 sum = sum + i。':'')
+  $('stepText').textContent=sumLesson?sumHint:(alt&&alternateNotes[num]||coachLines[num])?.split('|')[pos]||(!pos&&hasQuestion?l.first:f.cue)
   $('readDots').innerHTML=stops.map((_,i)=>`<button data-stopat="${i}" aria-label="第 ${i+1} 步" aria-pressed="${i===pos}"><i></i></button>`).join('')
   $('readNext').textContent=done?'再看一次 ↺':'下一步 →'
   $('readPrev').disabled=pos===0
@@ -3583,13 +3809,14 @@ function showReader(seed){
   const points=bookStops(l,alt),before=points[pos],next=pos+delta
   if(next<0||next>=points.length)return
   pos=next
+  rememberStep(pos,alt)
   if(delta!==1||!moreMotion()){paint();return}
   const after=points[pos],start=performance.now()
   function draw(now){
    const t=Math.min(1,(now-start)/720)
    if(t===1){anim=0;paint();return}
    video=(before+(after-before)*t)/1.13
-   $('paperScene').innerHTML=film(l,alt,video).svg
+   $('paperScene').innerHTML=responsiveDiagram(num,alt,film(l,alt,video),video*1.13)
    const active=hereLine(l,alt,video)
    $('paperCode').innerHTML=readingCode(active.code,active.line,active.name)
    revealCode()
@@ -3666,7 +3893,7 @@ function diLesson(area){
  <div class="printLabel">service.query() 的结果</div><output id="inlineResult" class="emitted" aria-live="polite"></output>
  <p id="resultNote"></p><button id="openDi">读完整的 Java 示例 →</button></section>`
  function update(b){
-  alt=b;video=b?.76:.5
+  alt=b;rememberStep(0,b);video=b?.76:.5
   const lines=diSource(b).split('\n')
   const highlights=[10,11,12,13,14,17,18,19]
   $('paperCode').innerHTML=`<div class="paperSource"><div class="paperFile"><span>Main.java　·　节选</span><span>手动组装</span></div><pre>${highlights.map((n,i)=>`${i===5?'<span class="diBoundary">在 main 中选择数据来源</span>':''}<span class="paperLine ${n===17?'currentLine':''}"><i>${n}</i><code>${syntax(lines[n-1].slice(8))}</code></span>`).join('')}</pre></div>`
@@ -3678,7 +3905,7 @@ function diLesson(area){
  for(const btn of all('[data-store]'))btn.onclick=()=>update(!!+btn.dataset.store)
  $('saveDi').onclick=()=>saveMain(diSource(alt))
  $('openDi').onclick=()=>popup('手动注入 · Main.java',`<p>保存为 Main.java，在文件目录运行 javac Main.java，再运行 java Main。</p>${listing(diSource(alt),17)}`)
- update(false)
+ update(alt)
 }
 
 // Times refer to the logical clock u of film(). Each pair is [start, 1-based source line].
@@ -3691,7 +3918,7 @@ function eventLine(n,b,u){
   2:[0,3,.2,4,.32,5,.86,6],
   4:[0,3,.15,4,.32,5],
   5:b?[0,3,.24,4,.43,7,.79,9]:[0,3,.24,4,.43,5,.79,9],
-  8:[0,6,.2,2,.39,3,.75,6,.85,7],
+  8:[0,6,.2,2,.39,3,.75,6,.93,7],
   9:[0,7,.2,8,.46,9,.79,10],
   10:b?[0,4,.18,5,.31,6,.55,7,.83,8]:[0,4,.18,5,.31,6,.83,7],
   11:b?[0,11,.04,12,.08,5,.14,6,.23,7,.29,13,.41,5,.83,13]:[0,11,.05,12,.23,5,.41,6,.67,7,.84,12],
@@ -3700,8 +3927,8 @@ function eventLine(n,b,u){
   14:[0,4,.04,5,.25,6,.5,7,.84,8],
   15:[0,3,.12,4,.19,5,.41,b?6:8,.7,10],
   17:b?[0,4,.13,6,.34,7,.54,8,.82,10]:[0,4,.13,6,.54,7,.82,9],
-  18:b?[0,3,.04,4,.31,5,.51,6,.7,7,.87,8]:[0,3,.04,4,.18,5,.33,6,.7,7,.87,8],
-  19:b?[0,7,.04,8,.18,9,.33,10,.7,11,.87,12]:[0,7,.03,8,.06,9,.09,10,.12,4,.48,11,.52,4,.86,11,.95,12],
+  18:b?[0,3,.04,4,.31,5,.51,6,.7,7,.87,8]:[0,3,.04,4,.18,5,.33,6,.64,7,.87,8],
+  19:b?[0,7,.04,8,.18,9,.33,10,.64,11,.87,12]:[0,7,.03,8,.06,9,.09,10,.12,4,.86,11,.95,12],
   48:b?[0,7,.34,4,.57,2,.84,7]:[0,7,.34,4,.84,7],
   49:[0,8,.21,9,.31,10,.67,b?4:6],
   54:[0,4,.49,5,.83,6],
@@ -3813,10 +4040,20 @@ const stops={1:[.06,.23,.57,.75,1],6:[.02,.24,.49,.79,1],7:[.02,.24,.49,.79,1],3
 function checkpoints(l){return stops[l.id+1]||(l.steps.length===5?[.08,.29,.48,.72,1]:[.1,.37,.62,1])}
 function hereLine(l,b,t){
  const w=workFor(l,b),u=Math.min(1,t*1.13),n=l.id+1
+ if(n===21){
+  const name='DeskApp.java'
+  const line=u<.08?10:u<.25?14:u<.5||b?24:u<.62?25:u<.81?17:19
+  return {name,line,code:sourceFiles[name]}
+ }
  const specific=eventLine(n,b,u)
  if(specific)return {name:w.name,line:specific,code:w.code}
  let tr=w.refs||w.track||[w.line]
- const cuts={23:[.09,.19,.33,.53,.76],105:[.13,.29,.46],106:[.13,.22,.39,.67],122:[.1,.25,.88],22:[.05,.1,.15,.36,.74],27:[.13,.42,.75,.86],29:[.07,.18,.24,.36,.81],31:b?[.16,.4,.6,.83]:[.16,.46,.81],94:[.13],95:[.12,.46,.88],96:b?[.22,.76]:[.08,.19,.36,.46,.53],98:b?[.14,.38]:[.18,.45,.57],100:[.13,.41],115:[.09,.2,.31,.53],135:b?[.1,.19,.45]:[.06,.17,.44,.82],140:[.16,.41,.62,.82],197:[.11,.45,.8],1:[.08,.16,.55,.84],18:[.15,.31,.46,.71,.92],3:[.03,.09,.15,.95],4:[.18,.37,.55,.82],5:[.23,.43,.64,.84],21:b?[.13,.23,.35,.54]:[.06,.14,.32,.47,.62,.81],25:[.08,.23,.33,.5,.82],28:b?[.2,.38,.56,.66,.76,.91,.97]:[.2,.38,.6,.76],26:[.13,.24,.4,.52,.86],55:[.12,.25,.35,.54,.68,.86],64:[.05,.235,.47,.705,.895,.955],99:[.12,.86],101:[.07,.24,.51,.78],117:b?[.15,.41,.61]:[.14,.28,.41,.58,.78],127:b?[.18,.39,.58]:[.1,.21,.34,.46,.59,.79],118:b?[.19,.36,.48,.53,.59,.84]:[.11,.25,.3,.39,.46,.51,.58,.82],116:b?[.13,.35,.59,.89]:[.14,.32,.52,.66,.86],142:b?[.16,.22,.4,.86]:[.12,.3,.44,.57,.86],153:[.045,.1,.19,.22,.30,.48,.53,.73,.91],62:[.2,.4,.6,.8],65:[.23,.4,.73,.88],73:[.08,.27,.46,.75,.93],123:b?[.05,.25,.57,.83,.95]:[.05,.25,.57,.84],167:[.025,.05,.09,.125,.16,.19,.23,.47,.69],198:b?[.14,.35,.46,.53,.81]:[.15,.36,.45,.5,.61,.88],199:[.15,.25,.4,.59,.69,.86]}
+ // Visit the matching route before running preHandle, even for a rejected request.
+ if(n===118){
+  const flow=b?[257,173,246,177,179,180,181,257]:[255,173,246,177,183,248,79,86,256]
+  tr=flow.map(line=>['FrameworkTest.java',line])
+ }
+ const cuts={23:[.15,.39,.47,.61,.85],105:[.13,.29,.46],106:[.13,.22,.39,.67],122:[.1,.25,.88],22:[.12,.16,.21,.4,.58],27:[.19,.42,.75,.86],29:[.15,.19,.27,.73,.89],31:b?[.16,.4,.6,.83]:[.16,.46,.81],94:[.13],95:[.12,.46,.88],96:b?[.22,.76]:[.08,.19,.36,.46,.53],98:b?[.14,.38]:[.18,.45,.57],100:[.13,.41],115:[.09,.2,.31,.53],135:b?[.1,.19,.45]:[.06,.17,.44,.82],140:[.16,.41,.62,.82],197:[.11,.45,.8],1:[.08,.16,.55,.84],18:[.15,.31,.46,.71,.92],3:[.03,.09,.15,.95],4:[.18,.37,.55,.82],5:[.23,.43,.64,.84],25:[.08,.23,.33,.5,.82],28:b?[.2,.38,.56,.66,.76,.91,.97]:[.2,.38,.6,.76],26:b?[.12,.24,.39,.49,.66]:[.12,.24,.39,.49,.86],55:[.12,.25,.35,.54,.68,.86],64:[.05,.235,.47,.705,.895,.955],99:[.12,.86],101:[.07,.24,.51,.78],117:b?[.15,.305,.59]:[.15,.305,.44,.59,.78],127:b?[.12,.35,.46]:[.12,.24,.36,.48,.59,.79],118:b?[.11,.2,.30,.39,.49,.58,.84]:[.11,.20,.30,.36,.4,.50,.59,.82],116:b?[.13,.35,.59,.89]:[.14,.32,.52,.66,.86],142:b?[.16,.22,.4,.86]:[.12,.3,.44,.57,.86],153:[.045,.1,.19,.22,.30,.48,.53,.73,.91],62:[.2,.4,.6,.8],65:[.23,.4,.73,.88],73:[.08,.27,.46,.75,.93],123:b?[.05,.25,.57,.83,.95]:[.05,.25,.57,.84],167:[.025,.05,.09,.125,.16,.19,.23,.47,.69],198:b?[.14,.35,.46,.53,.81]:[.15,.36,.45,.5,.61,.88],199:[.15,.25,.4,.59,.69,.86]}
  if(n===6||n===7){
   const size=b?4:3,r=Math.min(size,Math.max(0,(u-.06)/.87*size)),i=Math.floor(r)
   const line=u<.04?3:n===7&&u<.06?4:u>=.97?(n===6?7:8):r===size||r-i<.17?(n===6?4:5):(n===6?5:6)
@@ -3838,6 +4075,184 @@ function warn(key,value){
 }
 function bar(f){return f.meters.map(([name,value])=>`<div class="meter ${warn(name,String(value))?'warn':value==='—'?'waiting':''}"><small>${esc(name)}</small><strong>${esc(value)}</strong></div>`).join('')}
 const legend=`<div class="legend"><span>输入 / 处理中</span><span>通过 / 命中</span><span>异常 / 中止</span><span>对象 / 暂存</span></div>`
+
+// Compare known expressions inside the supplied exercise, never execute a learner's input.
+const thinkingHints=[
+ 'System 指 Java 的系统工具，out 是标准输出，println 打印一行。用点连起来。括号、文字和分号已经给出。',
+ '右边要有两个量。原来有多少？这次增加多少？左边的 count 和等号已经写好。',
+ '看 / 两侧的类型。要保留小数，至少让其中一边在计算之前就变为 double。',
+ '== 核对两个引用。要核对文字内容，在一个 String 对象上调用 equals，把另一个作为参数。',
+ '库存恰好为 0 时必须走缺货分支。试着分别代入 0 和 1。',
+ '先把 i 加到旧的 sum，再写回 sum。试着把简写 += 展开，两种形式都可以。',
+ '使用数组名和方括号。i 是位置，放在方括号里，length 只表示格子数。',
+ '用 return 把 x 与 y 相加的整数交还给 main。打印由 main 完成。',
+ '构造器和类同名。用 new 调用它，括号里放双引号括起来的标题。',
+ '给 y 声明与 x 相同的类型，直接复制引用。这里不需要再 new。',
+ 'if 发现 sent 已经为真，就用 return 提前返回 false。此处要补到分号为止。',
+ '在变量 n 上调用接口声明的方法。即使没有参数也要写圆括号。',
+ 'remove 接收整数下标。第一项的下标是 0，第二项的下标是 1。',
+ '用 put，先给整数键，再给字符串值。已有键会覆盖，新键才会增加条目。',
+ 'parseInt 读到无法解析的字符会抛出数字格式异常。这里只填异常类名，变量名已给。',
+ '箭头左边给一个元素取名，右边写比较条件。刚好等于门槛时，要被过滤掉。',
+ '需要返回整个文件的文字内容。在 Files 上找 read 开头、返回 String 的方法，参数是路径 p。',
+ '使用乙手里的 y 加一，把结果写回共享的 count。直接读 count 会改变这个实验的交错顺序。',
+ '在实例方法的 void 前加同步关键字，锁住这一次完整的 add。B 示例直接读写字段，不会调用这个方法。',
+ 'POM 里的 artifactId 指定依赖名。参考同一段里 web 的 Starter 命名，把功能换成 jdbc。',
+ '在 main 中调用 SpringApplication 的启动方法，先传入口类的 .class，再传命令行参数 args。',
+ '把登录身份、状态、页码和大小按方法声明的顺序传给 store 的 list。',
+ '查询条件要限制工单归属列。把用户名作为参数绑定在问号上。',
+ '一个注解要求执行校验，另一个把请求正文读成对象。两个都放在参数类型之前。',
+ '按 id 从大到小排序。再给出每页条数和跳过条数的占位符，顺序要对应下方参数。',
+ '把声明事务的注解放在服务方法上，让工单和事件的两次写入处于同一个事务中。',
+ '在 WHERE 后用 AND 同时限制 DRAFT 状态和提交的 rev，版本号用占位符。',
+ '更新两列。把 deleted 置为真，同时将 rev 加一。保留原行。',
+ '当前工单必须没有负责人。用 IS NULL 检查 assignee，不能用等号比较 NULL。',
+ 'andExpect 检查响应。通过 status() 选择表示 HTTP 200 的断言。',
+ '要统计行数，用 COUNT(*) 查询 ticket，把下方 WHERE 保留下来，不加分页。',
+ '用 db 查询一个整数。SQL 是 SELECT 1，第二个参数指定用哪个 Java 类型接收结果。'
+]
+const transfer=[
+ '把问候语换成“周一”，只执行 java Main，会打印新文字吗？|没有重新编译时仍打印上一次编译的文字。重新运行 javac Main.java 后才会改变。',
+ 'count 从 8 开始，added 是 3。连续执行两次赋值后是多少？|第一次写回 11，第二次读取的旧值已是 11，最后写回 14。',
+ '把 5 换成 7，(double)(7 / 2) 和 (double) 7 / 2 分别得到多少？|前者先做整数除法，得到 3.0。后者先转换再除，得到 3.5。',
+ '把第二次 new 改成 String y = x，两个判断分别是什么？|都为 true。引用指向同一对象，字符串内容也相同。',
+ 'stock 改成 2 后只运行一次，会打印哪几行？|只打印 1。条件成立，减一次，跳过 else。',
+ '如果上限改为 5，最后两轮 sum 各是多少？|第 4 轮写回 10，第 5 轮再加 5 得到 15。如果每轮都覆盖，只会得到 5。',
+ '四格数组末尾再加一个 6，新元素的下标和总时长各是多少？|长度变成 5，最后下标是 4。19 加 6 等于 25。',
+ '把调用改为 add(9, 2)，删除 main 中唯一的 println，会打印 11 吗？|result 得到 11，但不会打印任何东西。返回值只交给调用方。',
+ '如果执行 y = x 后，用 x 改标题，y 能看到吗？|能。两个引用指向同一对象。',
+ '把 y 改指新对象以后，再执行 y.rev++，x.rev 会跟着变吗？|不会。两个字段已经属于不同的工单。',
+ '同一张工单提交三次，第三次返回什么？|第一次已把 sent 置为 true，后两次都提前返回 false。',
+ '再加一个站内信实现，调用 n.send() 的代码需要改吗？|只要实现 Notice，替换实际对象即可保留调用。',
+ '只删除最后一个“窗”，谁的下标会改变？|前面的“门”和“灯”位置不变，因为被删位置右侧没有元素。',
+ '同一个键连续写入 3 次，Map 的大小会增加 3 吗？|新键只增加 1，后两次更新它的值。',
+ '把输入改为 "2.5"，parseInt 能返回 2 吗？|不能。小数点不符合十进制整数格式，进入 catch。',
+ '换成 1、3、4，门槛为大于 2，最后总和是多少？|留下 3 和 4，分别乘二，得到 6 + 8 = 14。',
+ '在 finally 执行后再次尝试从原路径读取会怎样？|假设删除成功且文件没有重建，原路径已找不到该文件，读取会失败。',
+ 'count 从 4 开始，甲乙都先拿到 4，再分别加一写回。结果是多少？|两次写回的都是 5。若乙在甲写完后才读，才能得到 6。',
+ '两个线程都调用同一个对象的同步方法，起始值是 4 呢？|每次加一都在同一把锁内完成，等两次调用结束是 6。',
+ '本次测试失败，target 里却有 jar，能证明这次打包成功吗？|不能。可能是旧文件。核对本次构建结果和产物版本。',
+ '浏览器收到这个应用返回的 404，能否直接推断为启动失败？|不能。既然这个应用已经作出 HTTP 响应，先核对请求方法和路径。',
+ '若 lin 请求待确认状态，四条示例中只剩哪一张？|104。归属和状态必须同时匹配。',
+ '把请求里的用户名手动改成工单主人，能切换身份吗？|不能。查询使用服务端确认的会话身份。',
+ '标题只包含一个制表符，应该写入吗？|不写入。它仍是纯空白，@NotBlank 校验失败。',
+ '每页 5 条，第三页应跳过几条？|前两页一共 10 条，OFFSET 为 10。',
+ '事件写入失败，却在事务内吞掉运行时异常，会有什么风险？|如果事务仍可提交且没有标为回滚，工单可能被单独保存。要验证事务最终结果。',
+ '两个请求都带版本 3。第一个把版本更新到 4，第二个会影响几行？|零行。当前版本已不满足 rev = 3，应提示刷新。',
+ '逻辑删除后，查询详情为什么必须过滤 deleted？|原行仍在表里。遗漏过滤条件就可能再次返回它。',
+ '先查询“未分配”，再无条件更新，可以防止抢单吗？|不行。两人可能同时查到空值，更新语句本身仍需带上条件。',
+ '状态码为 200，却返回别人的总数，还要断言什么？|检查响应里的 count，并用两个账号分别请求，验证数据隔离。',
+ '本人有 13 条待确认记录，每页 5 条。第二页长度与总数各是多少？|第二页显示 5 条，总数 13。最后一页还有 3 条。',
+ '切回旧程序后，刚才新增的工单会自动消失吗？|程序版本与数据库状态独立。回退还需要验证旧程序能读取已经写入的数据。'
+]
+function hintText(w){
+ return thinkingHints[idx]||'先看空格前后已经写好的内容。目标是'+w.task+'。换到另一个情境，看哪一行直接决定结果，再回来填写。'
+}
+function stretchGoal(){
+ if(!transfer[idx])return ''
+ const [question,answer]=transfer[idx].split('|')
+ return `<section class="transfer"><b>换个条件试试</b><p>${esc(question)}</p><details><summary>推演后核对</summary><p>${esc(answer)}</p></details></section>`
+}
+function practiceWork(){
+ const w=workFor()
+ const word=idx===0&&$('word')?.value
+ if(typeof word==='string')return {...w,customWord:word,code:w.code.replace('"早"',()=>JSON.stringify(word))}
+ return w
+}
+function answerFor(w,val){
+ const result=(type,message)=>({type,message,ok:type==='reference'||type==='equivalent'})
+ const same=message=>result('equivalent','在本题中等价。'+message)
+ const issue=message=>result('concept',message)
+ if(!val)return result('empty','先填高亮处。'+hintText(w))
+ const tokens=s=>(s.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\d+\.\d+(?:[dDfF])?|[\p{L}\p{N}_$]+|==|!=|<=|>=|\+\+|--|&&|\|\||\+=|->|::|\S/gu)||[]).join('\u0001')
+ const value=tokens(val),is=(...choices)=>choices.some(x=>value===tokens(x))
+ if(w.kind==='fragment'?val===w.blank:is(w.blank))return result('reference','与参考写法一致。'+(thinkingHints[idx]||'试着解释这一行如何改变结果。'))
+ if(w.kind!=='fragment'&&val.endsWith(';')&&!w.blank.endsWith(';')&&w.code[w.start+w.blank.length]===';'&&tokens(val.slice(0,-1))===tokens(w.blank))
+  return result('scope','主体写法正确。空格外已经有分号，删掉末尾的分号再核对。')
+ switch(idx+1){
+  case 1:
+   if(/^System\s*\.\s*out\s*\.\s*println\s*\(/.test(val))return result('scope','已经找对方法。右侧给出了括号、问候语和分号，空格内只写 System.out.println。')
+   if(is('System.out.print'))return issue('print 能输出文字，但不会自动换行。本题需要打印一整行。')
+   if(is('println','out.println'))return issue('还要说明送到哪里。用 System.out 选择标准输出，再用点连上 println。')
+   break
+  case 2:
+   if(is('added + count','(count + added)','(added + count)'))return same('这里两个量都是 int，交换加数的次序不会改变和。')
+   if(is('added','count'))return issue('缺少一个加数。试把 count = 2、added = 3 代入，应该得到 5。')
+   break
+  case 3:{
+   const floating=is('5.0 / 2','5 / 2.0','5.0 / 2.0','5 / (double) 2','((double) 5) / 2','(double)5/2','5d/2','5D/2')
+   if(floating)return alt?same('除法前已经有 double，所以得到 2.5。5.0 直接写出浮点数，(double) 5 则显式转换整数。'):issue('这个写法能得到 2.5。本情境要保留整数除法，切换到“先转 double”可以试这条路径。')
+   if(is('(double)(5 / 2)','(5 / 2)','5 / 2'))return alt?issue('5 / 2 在整数间已经完成，先得到 2。事后再转成 double 也只有 2.0。请把转换放到除法之前。'):same('除法先得整数 2，赋给 double 时才是 2.0。')
+   break
+  }
+  case 4:
+   if(alt&&is('y.equals(x)','(x.equals(y))'))return same('这里 x 和 y 都是非空 String，交换调用方向仍比较相同的内容。若接收者为 null 就无法这样调用。')
+   if(!alt&&is('y == x','(x == y)'))return same('交换两个引用不改变是否指向同一对象。')
+   if(is('x == y','y == x','x.equals(y)','y.equals(x)'))return issue('== 比较引用，equals 在此比较内容。当前任务是'+w.task+'。')
+   break
+  case 5:
+   if(is('0 < stock','stock >= 1','1 <= stock','(stock > 0)'))return same('stock 是整数。最小允许扣减的库存是 1，0 必须被排除。')
+   if(is('stock >= 0','0 <= stock','stock == 0','stock < 0','stock <= 0'))return issue('代入 0 和 1 试一试。库存为 0 要拒绝扣减，库存为 1 要允许。')
+   break
+  case 6:
+   if(is('sum = sum + i','sum = i + sum','sum = (sum + i)'))return same('sum 和 i 都是 int。先读旧 sum，加上 i，再写回。这正是这里 sum += i 的含义。')
+   if(is('sum = i','sum = +i'))return issue('每轮都用 i 覆盖旧总和。到 i = 3 时你会留下 3，累加应当是 1 + 2 + 3 = 6。')
+   if(is('sum++','++sum','sum += 1'))return issue('这样只统计轮数。第 2 轮应该加 2，第 3 轮应该加 3。')
+   break
+  case 7:
+   if(is('i','minutes.length'))return issue('下标和长度都不是时长。第 0 格里的时长是 5，写出按下标取值的表达式。')
+   if(is('minutes[i+1]'))return issue('从下一格开始会漏掉第一项，最后一次还会越过数组末尾。')
+   break
+  case 8:
+   if(is('return y+x','return (x+y)','return (y+x)'))return same('两个整数相加，顺序不影响结果。return 把这个和交还调用者。')
+   if(is('x+y','y+x','System.out.println(x+y)'))return issue('add 声明要交还一个 int。只写表达式或打印都不能替代 return。')
+   break
+  case 10:
+   if(is('Ticket y = (x)'))return same('仍然复制 x 保存的引用。')
+   if(is('Ticket y = new Ticket()'))return issue('new 会创建另一张工单。这里要让两个变量先指向同一张。')
+   break
+  case 11:
+   if(is('if (sent == true) return false;','if (sent) { return false; }'))return same('已经提交时都在修改字段之前退出。')
+   if(is('if (!sent) return false;'))return issue('条件反了。!sent 表示尚未提交，会把第一次请求也挡住。')
+   break
+  case 13:
+   if(is('jobs.remove(0)','jobs.remove(1)'))return issue('下标从 0 开始。移除下标 0 会让“灯”成为第一项，移除 1 则保留“门”。')
+   break
+  case 16:{
+   const k=alt?2:1
+   if(is(`n -> ${k} < n`,`n -> n >= ${k+1}`,`x -> x > ${k}`,`(n) -> n > ${k}`))return same('这里处理的是整数，刚好等于门槛的值仍会被过滤掉。')
+   if(is(`n -> n >= ${k}`))return issue('多保留了等于门槛的元素。算一算它乘二后会让总数多出多少。')
+   break
+  }
+  case 18:
+   if(is('count = 1 + y','count = (y + 1)'))return same('写回的是乙的副本加一。')
+   if(is('count++','++count','count += 1'))return issue('这会再次读取共享值。题目要求保留乙之前读取的 y，才能复现指定顺序。')
+   break
+  case 19:
+   if(is('void add()'))return issue('去掉同步关键字后，两条线程就可能同时进入这个方法。')
+   break
+  case 24:
+   if(is('@RequestBody @Valid'))return same('请求正文绑定和参数校验两个注解都在同一参数上。')
+   if(is('@RequestBody'))return issue('只读取了请求正文，还缺少触发字段校验的注解。')
+   break
+  case 25:
+   if(is('ORDER BY id ASC LIMIT ? OFFSET ?'))return issue('ASC 从小到大，106 会出现在 107 前面。本题要求最新编号在前。')
+   break
+  case 26:
+   if(is('@Service'))return issue('@Service 标记服务组件。这里需要声明覆盖两次写入的事务。')
+   break
+  case 27:
+   if(is("AND stage='DRAFT'"))return issue('即使草稿状态不变，别人也可能已改过标题。还要核对提交的版本。')
+   break
+  case 29:
+   if(is('AND assignee = NULL'))return issue('SQL 中用 IS NULL 检查空值，= NULL 不能让这行满足条件。')
+   break
+  case 31:
+   if(is('SELECT COUNT(1) FROM ticket'))return same('常量 1 不为空，所以每条满足条件的记录都会被计入。')
+   break
+ }
+ return result('unknown','暂时无法判定这种写法。离线规则没有覆盖它。'+(w.kind==='jdk'?'可下载完整程序，用本机 JDK 核对。':w.kind==='project'?'请在工程中运行对应测试核对。':'请结合片段所需环境核对。'))
+}
 
 const pathPhases=[
  ['Java 语法与对象','运行一个程序，能追踪变量、分支和对象引用。',1,12],
@@ -3881,27 +4296,33 @@ function labSource(file){
  if(row)el.scrollTop=Math.max(0,row.offsetTop-el.clientHeight*.38)
 }
 function writeLab(){
- const l=here(),w=workFor(),before=w.code.slice(0,w.start),after=w.code.slice(w.start+w.blank.length),key=idx+'-'+Number(alt)
+ const l=here(),w=practiceWork(),before=w.code.slice(0,w.start),after=w.code.slice(w.start+w.blank.length),key=idx+'-'+Number(alt)
  const front=before.split('\n').slice(-7).join('\n'),back=after.split('\n').slice(0,7).join('\n')
  const input=`<input id="gap" aria-label="补全第 ${w.line} 行" spellcheck="false" autocomplete="off" autocapitalize="none" style="width:${Math.min(54,Math.max(10,w.blank.length+3))}ch" placeholder="在这里写">`
+ const personal=w.customWord!==undefined
+ const prompt=personal?'沿用刚才的问候语。这次只填括号前的方法名，括号、文字和分号已经写好。':(alt?'B':'A')+'　'+l.lab.labels[+alt]+'。只填空格内缺少的部分。'
+ const target=personal?'<p>这段程序重新编译后应输出</p><pre>'+esc(w.customWord||'（空行）')+'</pre>':'<p>'+esc(l.lab.cause)+'</p><b>课程示例的两种结果</b>'+outputTable(l.lab)
  const tail=w.dockerfile&&alt
   ? `<span class="mount">${input}<span>${esc(back.split('\n')[0].trim())}</span></span>${syntax(back.slice(back.indexOf('\n')))}`
   : input+syntax(back)
- popup(l.title+' · 动手写',`<div class="crumb">${esc(badge(w))}　/　${esc(w.name)}　·　第 ${w.line} 行</div><h2>${esc(w.task)}</h2><p class="labnote">${alt?'B':'A'}　${esc(l.lab.labels[+alt])}。根据上下文补上高亮位置，检查会对照参考写法。</p><pre class="source blanks${w.dockerfile?' terminalExercise':''}"><code>${syntax(front)}${tail}</code></pre>
- <div class="row"><button class="primary" data-a="checkLab">检查写法</button><button data-a="hintLab">提示</button><button data-a="fillLab">看参考</button><button data-a="mineLab">下载我的代码</button><button data-a="labSource">完整代码</button></div><div id="judgement" role="status"></div><div id="matchOut" hidden><p>${esc(l.lab.cause)}</p>${outputTable(l.lab)}</div>${makeSource(l)}`)
+ popup(l.title+' · 动手写',`<div class="crumb">${esc(badge(w))}　/　${esc(w.name)}　·　第 ${w.line} 行</div><h2>${esc(w.task)}</h2><p class="labnote">${esc(prompt)}离线核对只比较已知写法，不执行你的输入。</p><pre class="source blanks${w.dockerfile?' terminalExercise':''}"><code>${syntax(front)}${tail}</code></pre>
+ <div class="row"><button class="primary" data-a="checkLab">检查写法</button><button data-a="hintLab">提示</button><button data-a="fillLab">看参考</button><button data-a="mineLab">下载我的代码</button>${personal?'':'<button data-a="labSource">完整代码</button>'}</div><div id="judgement" role="status"></div><div id="matchOut" hidden>${stretchGoal()}${target}</div>${personal?'':makeSource(l)}`)
  fx?.writing(w)
  const field=$('gap');field.value=edits[key]||''
- field.oninput=()=>{edits[key]=field.value;$('matchOut').hidden=true;$('judgement').textContent=''}
- field.onkeydown=e=>{if(e.key==='Enter')checkLab()}
+ function resizeGap(){
+  if(fx&&!w.dockerfile)field.style.width=Math.min(64,Math.max(13,w.blank.length+3,field.value.length+4))+'ch'
+ }
+ resizeGap()
+ field.oninput=()=>{resizeGap();edits[key]=field.value;$('matchOut').hidden=true;$('judgement').textContent='';if(fx)$('judgement').removeAttribute('data-verdict')}
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)checkLab()}
 }
-function hintText(w){return '先想一想怎样'+w.task+'。参考写法以“'+w.blank.slice(0,Math.min(2,w.blank.length-1))+'”开头。'}
 function checkLab(){
- const w=workFor(),val=$('gap').value.trim()
- const tokens=s=>(s.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\p{L}\p{N}_$]+|==|!=|<=|>=|\+\+|--|&&|\|\||\+=|->|::|\S/gu)||[]).join('\u0001')
- const ok=w.kind==='fragment'?val===w.blank:tokens(val)===tokens(w.blank)
- $('judgement').textContent=ok?'和参考写法一致。试着解释修改这一行会影响画面中的哪一步。':val?'还不一致。'+hintText(w):'请先填写高亮位置。'
- $('matchOut').hidden=!ok
- if(ok){fx?.mark(4);solved[idx]=true;save('writing',solved)}
+ const answer=answerFor(practiceWork(),$('gap').value.trim())
+ const note=$('judgement')
+ note.textContent=answer.message
+ if(fx)note.dataset.verdict=answer.type
+ $('matchOut').hidden=!answer.ok
+ if(answer.ok){fx?.mark(4);solved[idx]=true;save('writing',solved)}
 }
 
 let labOn=false,video=0,alt=false,runFilm=false,raf=0,lastTick=0,filmRate=1,solved=read('writing',{}),edits={}
@@ -3980,7 +4401,7 @@ function chooseFilm(v){
  else seekFilm(1)
 }
 function classTabs(){
- return `<div class="classTabs"><a class="jumpLink" href="#learn/${idx+1}/1">← 阅读</a><button data-a="film" aria-pressed="${!walking}">${icon('play',15)}原理实验</button><button data-a="walk" aria-pressed="${walking}">${icon('list',15)}分步精讲</button><button data-a="write">${icon('code',16)}动手写</button>${standalone?'':'<button class="road" data-a="roadmap">学习路线 ↗</button>'}</div>`
+ return `<div class="classTabs"><a class="jumpLink" href="${resumeLink(idx)}">← 阅读</a><button data-a="film" aria-pressed="${!walking}">${icon('play',15)}原理实验</button><button data-a="walk" aria-pressed="${walking}">${icon('list',15)}分步精讲</button><button data-a="write">${icon('code',16)}动手写</button>${standalone?'':'<button class="road" data-a="roadmap">学习路线 ↗</button>'}</div>`
 }
 function studio(){
  const l=here(),m=l.lab,pts=checkpoints(l),next=course[idx+1];codeShown=''
@@ -4015,6 +4436,7 @@ function studio(){
  <button data-a="done">${learned[idx]?'取消学完标记':'标为已学完'}</button>
  ${next?anchor(idx+2,'下一课　'+next.title):''}</section></div>`
  fx?.enhance(l)
+ if(fx)addLoupe(q('.legend'),'#canvas svg')
  $('scrubber').oninput=e=>{if(fx)e.target.dataset.touched='1';seekFilm(+e.target.value/1000)}
  chooseFilm(alt)
 }
@@ -4025,9 +4447,9 @@ function localModel(){
 }
 const labActions={actionPrev:()=>nextAction(-1),actionNext:()=>nextAction(1),localModel,roadmap,pair:pairView,starter,downloadSimple:()=>saveMain(here().src),
  film:()=>go('#lab/'+(idx+1)+'/1'),walk:()=>go('#steps/'+(idx+1)+'/1'),
- write:writeLab,labSource:()=>labSource(),checkLab,hintLab:()=>{$('judgement').textContent=hintText(workFor())},
- fillLab:()=>{$('gap').value=workFor().blank;$('judgement').textContent='这是参考写法。盖住它，再独立写一次。';$('matchOut').hidden=false},
- mineLab:()=>{const w=workFor();saveMain(w.code.slice(0,w.start)+$('gap').value+w.code.slice(w.start+w.blank.length),w.kind==='fragment'&&!w.dockerfile?'示例.txt':w.name)},
+ write:writeLab,labSource:()=>labSource(),checkLab,hintLab:()=>{$('judgement').textContent=hintText(workFor());if(fx)$('judgement').removeAttribute('data-verdict')},
+ fillLab:()=>{$('gap').value=workFor().blank;if(fx)$('judgement').removeAttribute('data-verdict');$('judgement').textContent='这是参考写法。盖住它，再独立写一次。';$('matchOut').hidden=false},
+ mineLab:()=>{const w=practiceWork();saveMain(w.code.slice(0,w.start)+$('gap').value+w.code.slice(w.start+w.blank.length),w.kind==='fragment'&&!w.dockerfile?'示例.txt':w.name)},
  moviePlay:()=>{fx?.freeze(runFilm);walking?move(1):runFilm?halt():startFilm()},movieReset:()=>startFilm(true),
  filmRate:el=>{filmRate=filmRate===1?.5:filmRate===.5?1.5:1;el.textContent=filmRate+'×'}
 }
@@ -4323,7 +4745,7 @@ function route(){
  if(!tab){const key=(bookOpen?'b':'c')+here().ch;if(prev!==idx||!fold.has(key))fold=new Set([key])}
  topbar()
  document.title=(['', '练习 · ','项目 · ','教材专题 · ','讲义 · '][tab])+((tab===2||tab===3)?'':here().title+' · ')+'Java 动画工坊'
- if(fx&&!tab&&(part==='learn'||!part)){showReader(frame);return}
+ if(fx&&!tab&&(part==='learn'||!part)){showReader(Number(n)-1,location.hash.split('/')[3]==='b');return}
  if(labOn)studio();else [render,test,project,library,notes][tab]()
  if(fx&&tab===2&&!standalone)q('h1',$('main')).insertAdjacentHTML('afterend','<div class="row"><a href="#enterprise" class="jumpLink">进入 07 企业工程与五张需求卡 →</a><button data-zip="5">本机编译伴侣</button></div>')
  $('main').scrollTop=0
@@ -4342,7 +4764,7 @@ const actions={...labActions,setupBackend:()=>popup('工程准备',bootText),sou
  before:()=>move(-1),next:()=>move(1),
  rate:()=>{rate=rate===1?1.5:rate===1.5?2:rate===2?.75:1;q('[data-a=rate]').textContent=rate+'×';schedule()},
  notes:()=>popup(here().title+' · 讲义',supplement(here())),
- quiz:()=>{closeSheet();go('#practice/'+(idx+1))},back:()=>go(href(idx,0)),
+ quiz:()=>{closeSheet();go('#practice/'+(idx+1))},back:()=>go(resumeLink(idx)),
  done:b=>{learned[idx]=!learned[idx];save('done',learned);topbar();if(tab)b.textContent=learned[idx]?'取消学完标记':'标为已学完';else render()},
  compare:()=>{const l=here();$('result').textContent=$('draft').value.trim()===(l.src?l.answers[1]:l.sample.out).trim()?'预测正确。再用自己的输入试一遍。':'结果不同。注意打印顺序、空格和换行，再展开参考结果。'},
  savefile:b=>saveMain(docRef,b.dataset.name||here().file||'Main.java'),savevariant:()=>saveMain(here().variant),
