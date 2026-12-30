@@ -4265,15 +4265,24 @@ function test(){
 function checkText(){return `<p>${attempts[idx]?'选择题答对了':'选择题待完成'}　·　${learntCheck[idx]?'能复原步骤':'尚未复原步骤'}</p>`}
 function search(){
  if(standalone)return
- popup('搜索课程、代码和问题','<input id="term" type="search" placeholder="例如　引用、HashMap、409、事务、JVM" aria-label="搜索关键词"><div id="hits"></div>')
+ popup('搜索课程、代码和问题','<input id="term" type="search" placeholder="例如　112、依赖注入、HashMap、409、事务" aria-label="搜索关键词"><div id="hits"></div>')
  const el=$('term')
  el.oninput=()=>{
  const key=el.value.toLowerCase().trim()
- $('hits').innerHTML=units.map(l=>{
- const first=[l.title,groupOf(l),l.scene].join(' ').toLowerCase().includes(key)
- const found=l.steps.findIndex(s=>[s.label,s.focus,s.desc,s.value].join(' ').toLowerCase().includes(key))
- if(!first&&found<0&&![l.tip,l.task,l.sample?.src,l.src,l.first,l.question,l.lab.cause,l.work.map(w=>w.code||w.name).join(' '),l.lab.blank,...(l.help||[])].join(' ').toLowerCase().includes(key))return ''
- return `<button data-learn="${l.id}" data-step="${first?0:Math.max(0,found)}"><b>${band(l)}　${esc(l.title)}</b><span>${esc(l.scene)}</span></button>`
+ const number=Number(key.match(/^(?:第\s*|#\s*)?(\d+)\s*课?$/)?.[1])
+ const ranked=units.map(l=>{
+  const name=l.title.toLowerCase()
+  if(!key)return {l,rank:0}
+  if(l.id+1===number)return {l,rank:1}
+  if(name===key)return {l,rank:2}
+  if(name.includes(key))return {l,rank:3}
+  if([l.scene,entryTopics[l.id]].join(' ').toLowerCase().includes(key))return {l,rank:4}
+  const steps=l.steps.map(s=>[s.label,s.focus,s.desc,s.value].join(' ')).join(' ')
+  const rest=[groupOf(l),steps,l.tip,l.task,l.sample?.src,l.src,l.first,l.question,l.lab.cause,l.work.map(w=>w.code||w.name).join(' '),l.lab.blank,...(l.help||[])]
+  return {l,rank:rest.join(' ').toLowerCase().includes(key)?5:0}
+ }).filter(x=>!key||x.rank).sort((a,b)=>a.rank-b.rank)
+ $('hits').innerHTML=ranked.map(({l})=>{
+  return `<button data-learn="${l.id}"><b>第 ${l.id+1} 课　${esc(l.title)}</b><span>${esc(entryTopics[l.id])}</span></button>`
  }).join('')||'<p>没有匹配的课程。可以缩短关键词。</p>'
  }
  el.oninput();el.focus()
