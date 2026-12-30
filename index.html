@@ -4175,10 +4175,21 @@ function answerFor(w,val){
    if(is('System.out.print'))return issue('print 能输出文字，但不会自动换行。本题需要打印一整行。')
    if(is('println','out.println'))return issue('还要说明送到哪里。用 System.out 选择标准输出，再用点连上 println。')
    break
-  case 2:
-   if(is('added + count','(count + added)','(added + count)'))return same('这里两个量都是 int，交换加数的次序不会改变和。')
-   if(is('added','count'))return issue('缺少一个加数。试把 count = 2、added = 3 代入，应该得到 5。')
+  case 2:{
+   const [,initial,a,b]=here().lab.mode
+   const count=Number(initial),added=Number(alt?b:a)
+   const goal=`要把新增量加到旧值上，${count} + ${added} = ${count+added}。`
+   if(is('added + count','(count + added)','(added + count)'))return same('两个量都是 int，交换加数的次序不改变和。'+goal)
+   if(is('added'))return issue(`只写 added 会用新增的 ${added} 张覆盖旧值，漏掉原来的 count = ${count} 张。`+goal)
+   if(is('count'))return issue(`只写 count 会保留原来的 ${count} 张，漏掉新增的 added = ${added} 张。`+goal)
+   // Only compare known expressions. All operands come from the selected lesson.
+   for(const reversed of [false,true]){
+    const [x,y,left,right]=reversed?[added,count,'added','count']:[count,added,'count','added']
+    if(is(left+' - '+right))return issue(`减法求的是差。这里 ${x} - ${y} = ${x-y}。`+goal)
+    if(is(left+' * '+right))return issue(`乘法会把一组数量重复计算。这里 ${x} × ${y} = ${x*y}。`+goal)
+   }
    break
+  }
   case 3:{
    const floating=is('5.0 / 2','5 / 2.0','5.0 / 2.0','5 / (double) 2','((double) 5) / 2','(double)5/2','5d/2','5D/2')
    if(floating)return alt?same('除法前已经有 double，所以得到 2.5。5.0 直接写出浮点数，(double) 5 则显式转换整数。'):issue('这个写法能得到 2.5。本情境要保留整数除法，切换到“先转 double”可以试这条路径。')
